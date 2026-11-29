@@ -1258,11 +1258,11 @@
 "NBA","401910046","2026-11-28 22:00:00","Orlando Magic @ Washington Wizards","Washington Wizards","home",0.5124,0.3381,2.84,0.4552,"DraftKings","2026-11-28 21:50:09","L",-1
 "NBA","401910047","2026-11-28 23:00:00","Brooklyn Nets @ Charlotte Hornets","Charlotte Hornets","home",0.6666,0.7008,1.37,-0.0866,"DraftKings","2026-11-28 22:50:10","L",-1
 "NCAAF","401860926","2026-11-28 23:00:00","Boise State @ Colorado State","Boise State","away",0.8823,0.9124,1.056,-0.0687,"DraftKings","2026-11-28 22:50:10","W",0.056
-"NCAAF","401856877","2026-11-28 23:15:00","Kansas @ Oklahoma State","Oklahoma State","home",0.7005,0.6636,1.444,0.0119,"DraftKings","2026-11-28 22:50:10",NA,NA
+"NCAAF","401856877","2026-11-28 23:15:00","Kansas @ Oklahoma State","Oklahoma State","home",0.7005,0.6636,1.444,0.0119,"DraftKings","2026-11-28 22:50:10","W",0.444
 "NHL","401892811","2026-11-28 23:00:00","Tampa Bay @ Florida","Florida","home",0.5384,0.5043,1.893,0.0191,"DraftKings","2026-11-28 22:50:10","L",-1
 "NCAAF","401860929","2026-11-28 23:30:00","San Diego State @ Washington State","Washington State","home",0.5477,0.6038,1.588,-0.1302,"DraftKings","2026-11-28 23:20:05","W",0.588
-"NCAAF","401856765","2026-11-29 00:00:00","Tennessee @ Vanderbilt","Tennessee","away",0.869,0.8119,1.182,0.027,"DraftKings","2026-11-28 23:50:23",NA,NA
-"NCAAF","401858538","2026-11-29 00:00:00","Purdue @ Indiana","Indiana","home",0.97,0.9258,1.042,0.0104,"DraftKings","2026-11-28 23:50:23",NA,NA
+"NCAAF","401856765","2026-11-29 00:00:00","Tennessee @ Vanderbilt","Tennessee","away",0.869,0.8119,1.182,0.027,"DraftKings","2026-11-28 23:50:23","W",0.182
+"NCAAF","401858538","2026-11-29 00:00:00","Purdue @ Indiana","Indiana","home",0.97,0.9258,1.042,0.0104,"DraftKings","2026-11-28 23:50:23","W",0.042
 "NHL","401892812","2026-11-29 00:00:00","Nashville @ Detroit","Detroit","home",0.5564,0.4783,2,0.1128,"DraftKings","2026-11-28 23:50:23","L",-1
 "NHL","401892815","2026-11-29 00:00:00","Toronto @ Pittsburgh","Pittsburgh","home",0.556,0.5325,1.8,8e-04,"DraftKings","2026-11-28 23:50:23","W",0.8
 "NHL","401892814","2026-11-29 00:00:00","Calgary @ New York","New York","home",0.5801,0.5934,1.617,-0.0619,"DraftKings","2026-11-28 23:50:23","W",0.617
@@ -1272,9 +1272,9 @@
 "NCAAF","401856757","2026-11-29 00:30:00","Auburn @ Alabama","Alabama","home",0.8644,0.8082,1.187,0.026,"DraftKings","2026-11-29 00:20:19",NA,NA
 "NCAAF","401858315","2026-11-29 00:30:00","Pittsburgh @ California","Pittsburgh","away",0.8218,0.7478,1.282,0.0533,"DraftKings","2026-11-29 00:20:19",NA,NA
 "NCAAF","401858541","2026-11-29 00:30:00","Washington @ Oregon","Oregon","home",0.8429,0.8173,1.174,-0.0105,"DraftKings","2026-11-29 00:20:19",NA,NA
-"NHL","401892818","2026-11-29 00:30:00","New York @ Philadelphia","Philadelphia","home",0.5175,0.4739,2.02,0.0454,"DraftKings","2026-11-29 00:20:19",NA,NA
-"NBA","401910048","2026-11-29 01:00:00","Indiana Pacers @ Chicago Bulls","Chicago Bulls","home",0.6306,0.4486,2.14,0.3495,"DraftKings","2026-11-29 00:50:05",NA,NA
-"NBA","401910049","2026-11-29 01:00:00","Oklahoma City Thunder @ Milwaukee Bucks","Oklahoma City Thunder","away",0.8114,0.8306,1.156,-0.0619,"DraftKings","2026-11-29 00:50:05",NA,NA
+"NHL","401892818","2026-11-29 00:30:00","New York @ Philadelphia","Philadelphia","home",0.5175,0.4739,2.02,0.0454,"DraftKings","2026-11-29 00:20:19","L",-1
+"NBA","401910048","2026-11-29 01:00:00","Indiana Pacers @ Chicago Bulls","Chicago Bulls","home",0.6306,0.4486,2.14,0.3495,"DraftKings","2026-11-29 00:50:05","W",1.14
+"NBA","401910049","2026-11-29 01:00:00","Oklahoma City Thunder @ Milwaukee Bucks","Oklahoma City Thunder","away",0.8114,0.8306,1.156,-0.0619,"DraftKings","2026-11-29 00:50:05","L",-1
 "NHL","401892819","2026-11-29 01:00:00","Utah @ Dallas","Dallas","home",0.5186,0.5721,1.676,-0.131,"DraftKings","2026-11-29 00:50:05",NA,NA
 "NBA","401910050","2026-11-29 01:30:00","Philadelphia 76ers @ Houston Rockets","Houston Rockets","home",0.7682,0.8264,1.161,-0.1079,"DraftKings","2026-11-29 01:20:04",NA,NA
 "NCAAF","401856873","2026-11-29 02:00:00","Arizona State @ Arizona","Arizona","home",0.6629,0.7258,1.323,-0.1233,"DraftKings","2026-11-29 01:50:13",NA,NA
@@ -1285,4 +1285,4 @@
 "NCAAF","401860928","2026-11-29 02:30:00","Texas State @ Utah State","Utah State","home",0.5611,0.295,3.25,0.8237,"DraftKings","2026-11-29 02:20:23",NA,NA
 "NCAAF","401860927","2026-11-29 03:00:00","Oregon State @ Fresno State","Fresno State","home",0.723,0.5217,1.833,0.3255,"DraftKings","2026-11-29 02:40:03",NA,NA
 "NHL","401892822","2026-11-29 03:00:00","Edmonton @ Seattle","Seattle","home",0.5033,0.4066,2.36,0.1877,"DraftKings","2026-11-29 02:40:03",NA,NA
-"NCAAF","401864547","2026-11-29 04:00:00","Sacramento State @ Hawai'i","Hawai'i","home",0.7744,0.8119,1.182,-0.0848,"DraftKings","2026-11-29 03:10:15",NA,NA
+"NCAAF","401864547","2026-11-29 04:00:00","Sacramento State @ Hawai'i","Hawai'i","home",0.7744,0.8173,1.174,-0.0909,"DraftKings","2026-11-29 03:40:27",NA,NA
