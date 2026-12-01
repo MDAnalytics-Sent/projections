@@ -1316,9 +1316,9 @@
 "NBA","401910063","2026-12-01 00:30:00","Oklahoma City Thunder @ Brooklyn Nets","Oklahoma City Thunder","away",0.7302,0.7404,1.298,-0.0525,"DraftKings","2026-12-01 00:13:29","W",0.298
 "NBA","401910064","2026-12-01 00:30:00","Los Angeles Lakers @ Houston Rockets","Houston Rockets","home",0.705,0.6456,1.488,0.0489,"DraftKings","2026-12-01 00:13:29","W",0.488
 "NHL","401892829","2026-12-01 00:30:00","Chicago @ Winnipeg","Winnipeg","home",0.6794,0.7095,1.351,-0.0822,"DraftKings","2026-12-01 00:13:29","L",-1
-"NHL","401892828","2026-12-01 00:30:00","Philadelphia @ Toronto","Toronto","home",0.549,0.5514,1.741,-0.0444,"DraftKings","2026-12-01 00:13:29",NA,NA
-"NBA","401910065","2026-12-01 01:00:00","Boston Celtics @ Dallas Mavericks","Dallas Mavericks","home",0.5076,0.4486,2.14,0.0863,"DraftKings","2026-12-01 00:43:30",NA,NA
-"NBA","401910066","2026-12-01 01:00:00","San Antonio Spurs @ Milwaukee Bucks","San Antonio Spurs","away",0.8277,0.7478,1.285,0.0635,"DraftKings","2026-12-01 00:43:30",NA,NA
+"NHL","401892828","2026-12-01 00:30:00","Philadelphia @ Toronto","Toronto","home",0.549,0.5514,1.741,-0.0444,"DraftKings","2026-12-01 00:13:29","W",0.741
+"NBA","401910065","2026-12-01 01:00:00","Boston Celtics @ Dallas Mavericks","Dallas Mavericks","home",0.5076,0.4486,2.14,0.0863,"DraftKings","2026-12-01 00:43:30","L",-1
+"NBA","401910066","2026-12-01 01:00:00","San Antonio Spurs @ Milwaukee Bucks","San Antonio Spurs","away",0.8277,0.7478,1.285,0.0635,"DraftKings","2026-12-01 00:43:30","L",-1
 "NFL","401873094","2026-12-01 01:15:00","Panthers @ Buccaneers","Buccaneers","home",0.6136,0.6318,1.521,-0.0668,"DraftKings","2026-12-01 01:13:18",NA,NA
 "NHL","401892830","2026-12-01 02:30:00","Montréal @ Utah","Utah","home",0.5785,0.4783,2,0.1571,"DraftKings","2026-12-01 02:13:41",NA,NA
 "NBA","401910067","2026-12-01 03:00:00","New Orleans Pelicans @ Sacramento Kings","New Orleans Pelicans","away",0.5168,0.5325,1.8,-0.0698,"DraftKings","2026-12-01 02:43:18",NA,NA
