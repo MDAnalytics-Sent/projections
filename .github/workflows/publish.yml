@@ -63,6 +63,36 @@ jobs:
     # A GitHub-hosted job may live six hours; this stops just short of it.
     timeout-minutes: 350
 
+    # Three legs, run strictly one after another, because one job is not long enough.
+    #
+    # The self-looping job fixed the right half of the problem: while a run is alive the
+    # page refreshes every half hour, exactly as intended. What it could not fix is how
+    # long the gaps between runs are, and the gaps are the whole of what is left. A run
+    # lives 5h34m and then stops, and the next firing arrives when GitHub feels like
+    # delivering one. The nine most recent intervals between runs starting:
+    #
+    #   22.6h  12.5h  13.1h  9.3h  6.1h  8.2h  8.3h  5.3h  7.7h
+    #
+    # A median of 8.3 hours against 5.5 hours of coverage, so the board was stale about
+    # half the time, and after the 22.6-hour gap it sat untouched for seventeen hours.
+    # That is what "last refresh was 5 hours ago" was, and raising the timeout cannot
+    # help: 350 minutes is already just under GitHub's six-hour ceiling for a job.
+    #
+    # The ceiling is per JOB, though, not per run. A matrix held to one leg at a time
+    # runs them in series inside the single firing, so three legs carry about 17.5 hours
+    # and cover eight of those nine gaps outright. fail-fast is off so a leg that dies on
+    # a bad data feed does not take the rest of the day with it, and each leg re-checks
+    # out and resets to origin/main, which the loop already did every pass -- so a leg
+    # boundary is just another pass that happens to start on a new runner.
+    #
+    # Cancellation still works the way the note above describes: concurrency is scoped to
+    # the whole run, so a newer firing cancels every remaining leg, not just the live one.
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        leg: [1, 2, 3]
+
     steps:
       - uses: actions/checkout@v4
 
