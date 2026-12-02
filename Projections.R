@@ -7250,6 +7250,48 @@ NHL_END_LAM  <- 5
 NHL_GS_KP    <- 15
 NHL_GS_BASE  <- c(C = 0.1846, D = 0.0702, L = 0.1928, R = 0.2039)
 NHL_GS_RECENT <- 10L
+
+# Will he even be in the line-up?
+#
+# A fifth of every goalscorer list never dressed -- 911 of 4,494 names across sixteen
+# published slates, and 20.3% on every single one of them, which is the giveaway: that is
+# not injury luck, it is arithmetic. A side carries about 23 skaters and dresses 18, so
+# roughly a fifth of any roster sits every night, and the board was subtracting only the
+# injury feed. Healthy scratches, call-ups sent back down and the thirteenth forward all
+# came through.
+#
+# The deeper error is what the number meant. (goals + k*base)/(games + k) is the chance
+# he scores GIVEN HE PLAYS, and it was printed under a heading that reads as the chance he
+# scores. Those differ by exactly the chance he dresses, and the gap showed: over every
+# name on sixteen slates the board claimed 15.0% and delivered 12.4%, and in the 30%-plus
+# band -- the top of the list, the part anybody actually reads -- it claimed 34.7% and
+# delivered 26.0%. Among the men who did dress it was 15.6% against 15.5%, which is why
+# the ledger called it perfectly calibrated for months: only players who dressed were ever
+# recorded, so the one fifth that is wrong was invisible to the only instrument watching.
+#
+# How often a man dresses is strongly told by how much he has been dressing, measured over
+# 12,734 candidate rows in 568 team-games of this season:
+#
+#   appearances in his side's last 10 :  1-3    4     5     6     7     8     9    10
+#   share who dressed tonight         : 35.2% 43.2% 51.3% 60.5% 63.5% 72.1% 76.8% 97.2%
+#
+# One to three appearances is a single cell because the three rates sit inside each other's
+# noise, and the curve is forced upward because it can only be monotone. Fitted on the
+# first half of the season and judged on the second, never-seen half: claimed went from
+# 14.94% against 11.95% actual (+2.98) to 12.19% against 11.95% (+0.24), scratches in the
+# top ten fell from 0.68 to 0.18 a slate, and the top-ten hit rate did not move at all --
+# 33.2% either way. It costs nothing and it stops the board lying about its own top end.
+NHL_GS_DRESS <- c(0.352, 0.352, 0.352, 0.432, 0.513, 0.605, 0.635, 0.721, 0.768, 0.972)
+
+# Indexed by share of the recent window rather than raw count, so changing NHL_GS_RECENT
+# cannot silently misalign the table against it.
+nhl_dress_p <- function(ap, win = NHL_GS_RECENT) {
+  n <- length(NHL_GS_DRESS)
+  s <- pmin(pmax(as.numeric(ap) / max(win, 1), 0), 1)
+  out <- stats::approx(x = seq_len(n) / n, y = NHL_GS_DRESS, xout = s, rule = 2)$y
+  out[!is.finite(out)] <- NHL_GS_DRESS[1]
+  out
+}
 # Goaltending. The save percentage of a goalie with few shots behind him says almost
 # nothing, so it is shrunk hard toward the era average -- 750 shots is about a third of
 # a starter's season. The result is turned into goals per game at a typical shot volume,
@@ -7919,13 +7961,19 @@ nhl_gs <- function(K, cutoff, teams, inj = NULL, tkey = NULL) {
   ag <- stats::aggregate(cbind(n = rep(1, nrow(h)), g = h$scored) ~ pid, data = h, FUN = sum)
   last <- h[!duplicated(h$pid, fromLast = TRUE), c("pid", "pname", "pos", "team", "ko")]
   x <- merge(ag, last, by = "pid")
+  # The recency gate already knew how many of his side's recent games each man played; it
+  # was throwing that away after using it as a yes/no. Kept now, because it is the best
+  # available answer to whether he dresses tonight.
   rec <- h[h$team %in% teams, ]
   if (nrow(rec)) {
-    keep <- unlist(lapply(split(rec, rec$team), function(z) {
+    aps <- unlist(lapply(split(rec, rec$team), function(z) {
       g <- unique(z$game_id[order(z$ko, decreasing = TRUE)])
-      unique(z$pid[z$game_id %in% utils::head(g, NHL_GS_RECENT)])
-    }), use.names = FALSE)
-    x <- x[x$pid %in% keep & x$team %in% teams, ]
+      w <- z[z$game_id %in% utils::head(g, NHL_GS_RECENT), , drop = FALSE]
+      vapply(split(w$game_id, w$pid), function(v) length(unique(v)), 0L)
+    }), use.names = TRUE)
+    names(aps) <- sub("^[^.]*\\.", "", names(aps))
+    x <- x[x$pid %in% names(aps) & x$team %in% teams, ]
+    x$ap <- unname(aps[as.character(x$pid)])
   } else x <- x[0, ]
   if (!nrow(x)) return(NULL)
   x$inj <- NA_character_
@@ -7943,8 +7991,12 @@ nhl_gs <- function(K, cutoff, teams, inj = NULL, tkey = NULL) {
   }
   if (!nrow(x)) return(NULL)
   b <- unname(NHL_GS_BASE[x$pos]); b[is.na(b)] <- 0.15
-  x$p <- pmin(pmax((x$g + NHL_GS_KP * b) / (x$n + NHL_GS_KP), 0.004), 0.60)
-  x[order(-x$p), c("pid", "pname", "pos", "team", "n", "g", "p", "inj")]
+  # his rate if he plays, and then the chance he plays at all
+  x$p_cond <- pmin(pmax((x$g + NHL_GS_KP * b) / (x$n + NHL_GS_KP), 0.004), 0.60)
+  x$dress <- nhl_dress_p(x$ap)
+  x$p <- pmin(pmax(x$p_cond * x$dress, 0.002), 0.60)
+  x[order(-x$p), c("pid", "pname", "pos", "team", "n", "g", "ap", "dress",
+                   "p_cond", "p", "inj")]
 }
 
 NHL_ESPN_AB <- c(LAK = "la", NJD = "nj", SJS = "sj", TBL = "tb")
@@ -8374,7 +8426,28 @@ NBA_PW       <- 30
 NBA_PW_G     <- 8
 NBA_RHO      <- 0.6
 NBA_END_LAM  <- 20
-NBA_FB_KPL   <- 70
+# How hard to shrink a man's own first-basket rate toward his position's.
+#
+# Set by the variance decomposition rather than by feel. Across 29,600 starter-games the
+# spread of first-basket rates between players with 40-plus starts has variance 0.00156,
+# of which 0.00103 is the coin-flip noise you would see at those sample sizes even if
+# every starter were identical. What is left is real: a true between-player sd of 2.3
+# points about a 10.0% mean. For a binomial that gives an optimal shrinkage of
+# p(1-p)/tau^2 = 0.090/0.00053 = 170.
+#
+# It was 70, which trusts a man's own tally more than twice as much as the evidence
+# supports, so the top of the board filled with whoever had been lucky and they regressed
+# on contact. Walk-forward over 1,641 games: best-pick-per-game 13.8% at 70 and 13.9% at
+# 156, top three 15.1% then 15.6%, and log loss is flat to four decimals anywhere between
+# 120 and 250 -- so this is not a tuned number, it is the middle of a plateau that the
+# decomposition independently points at.
+#
+# Worth being plain about the ceiling it buys. A true sd of 2.3 points on a 10% base means
+# the best starter in the league is about a 15% chance and the worst about 6%. No model
+# reads more than that out of this market, so a first-basket board is a 13-15% proposition
+# at its best, not a 30% one.
+NBA_FB_KPL   <- 170
+NBA_FB_POS_MIN <- 200L   # starter-games before a position's own rate beats the global one
 NBA_FB_BASE  <- c(C = 0.1309, F = 0.1009, G = 0.0908, PF = 0.0794,
                   PG = 0.0798, SF = 0.0851, SG = 0.0919)
 NBA_FB_RECENT <- 12L
@@ -9414,7 +9487,17 @@ nba_fb <- function(H, cutoff, teams, inj = NULL, tkey = NULL, ros = NULL, st = N
   if (!nrow(x)) return(NULL)
   x <- espn_inj_gate(x, inj, tkey)
   if (!nrow(x)) return(NULL)
-  b <- unname(NBA_FB_BASE[x$pos]); b[is.na(b)] <- 0.10
+  # The positional rate, read off the history in front of us rather than from a constant.
+  # The hardcoded table carried seven positions; this feed only ever says C, F or G, so
+  # four of the seven were dead and the three live ones had drifted -- it held C at .1309
+  # against .1183 measured over 29,600 starter-games. A rate that can be counted should
+  # not be a literal.
+  pz <- tapply(h$y_fg, h$pos, mean); pzn <- tapply(h$y_fg, h$pos, length)
+  gm <- mean(h$y_fg)
+  b <- unname(pz[x$pos]); bn <- unname(pzn[x$pos])
+  b[is.na(b) | is.na(bn) | bn < NBA_FB_POS_MIN] <- gm
+  if (!is.finite(gm) || gm <= 0) b <- unname(NBA_FB_BASE[x$pos])
+  b[!is.finite(b)] <- 0.10
   # his rate if he starts, times the chance he does
   x$p_fg  <- (x$f + NBA_FB_KPL * b) / (x$n + NBA_FB_KPL) * x$s
   x$p_any <- (x$a + NBA_FB_KPL * b) / (x$n + NBA_FB_KPL) * x$s
@@ -9444,7 +9527,28 @@ nba_fb <- function(H, cutoff, teams, inj = NULL, tkey = NULL, ros = NULL, st = N
       }
     }
   }
-  x[order(-x$p_fg), c("pid", "pname", "pos", "team", "n", "f", "a", "p_fg", "p_any")]
+  # Ranked one game at a time, not across the slate.
+  #
+  # Exactly one first basket exists per game, and the board was sorted on probability
+  # across every game at once. Over 259 slates the top ten names covered 4.6 distinct
+  # games on average -- once as few as one -- so most of those ten were competing for a
+  # basket only one of them could have. That caps the top ten at 4.6 hits however good
+  # the model is, and it is why a ten-pick board on a full slate returns one or two: the
+  # list cannibalises itself. Taking the best name in each game instead, nothing competes,
+  # and the same model returned 228 of 1,641 = 13.9% against a 10.0% base rate.
+  #
+  # So the order is each game's best name first, then each game's second, and so on, with
+  # probability breaking ties inside a tier. Reading down the list now means one pick per
+  # game, which is the only way a top ten can hold ten live chances.
+  gi <- if (!is.null(games) && nrow(games)) {
+    tg <- stats::setNames(c(as.character(games$game_id), as.character(games$game_id)),
+                          c(as.character(games$home), as.character(games$away)))
+    unname(tg[as.character(x$team)])
+  } else as.character(x$team)
+  gi[is.na(gi)] <- as.character(x$team)[is.na(gi)]
+  x$tier <- ave(-x$p_fg, gi, FUN = function(v) rank(v, ties.method = "first"))
+  x <- x[order(x$tier, -x$p_fg), , drop = FALSE]
+  x[, c("pid", "pname", "pos", "team", "n", "f", "a", "p_fg", "p_any", "tier")]
 }
 
 nba_current_season <- function(sch, now) {
@@ -12230,12 +12334,22 @@ server <- function(input, output, session) {
     x$scored <- NA_integer_
     pl <- x$state == "played"
     if (any(pl)) x$scored[pl] <- as.integer(r$scored[j[pl]] > 0)
-    if (any(pl)) {
+    # A man who never dressed did not score. That is not a missing observation, it is a
+    # miss, and recording only the ones who played is what let a board that was a fifth
+    # scratches report itself perfectly calibrated for months: 15.6% claimed against 15.5%
+    # among those who dressed, while every name on the page came to 15.0% against 12.4%.
+    # The instrument was averaging over precisely the rows where the model was right.
+    # "dnp" means the game is graded and he has no line in the box score, so it is a
+    # settled nought, and "pending" is the only state that is genuinely unknown.
+    dns <- x$state == "dnp"
+    if (any(dns)) x$scored[dns] <- 0L
+    gr <- pl | dns
+    if (any(gr)) {
       tg <- stats::setNames(c(b$g$game_id, b$g$game_id), c(b$g$home, b$g$away))
       tk2 <- stats::setNames(c(b$g$ko, b$g$ko), c(b$g$home, b$g$away))
-      tryCatch(prop_record("nhl", "anytime_goal", unname(tg[x$team[pl]]),
-                           x$pid[pl], x$pname[pl], unname(tk2[x$team[pl]]),
-                           x$p[pl], x$scored[pl], sprintf("nhl-gs-v%d", NHL_VER)),
+      tryCatch(prop_record("nhl", "anytime_goal", unname(tg[x$team[gr]]),
+                           x$pid[gr], x$pname[gr], unname(tk2[x$team[gr]]),
+                           x$p[gr], x$scored[gr], sprintf("nhl-gs-v%d", NHL_VER)),
                error = function(e) NULL)
     }
     x
@@ -12251,10 +12365,14 @@ server <- function(input, output, session) {
                                            nrow(x), tally)),
             DTOutput("ngoal"),
             div(class = "hint",
-                "Probability the skater records at least one goal, assuming he dresses. ",
-                "His own scoring rate shrunk toward the positional base rate. Shots on goal ",
-                "and time on ice were tested as multipliers and made it worse, so they are out. ",
-                "Calibrated to within a point in every bucket over 2024-25 and 2025-26."))
+                "Probability the skater records at least one goal — including the chance ",
+                "he is in the line-up at all. His scoring rate shrunk toward the positional ",
+                "base, times the share of men with his recent run who dress (35% for one to ",
+                "three of his side's last ten games, 97% for all ten). A fifth of this list ",
+                "never dresses, so leaving that out overstated the top of the board: on the ",
+                "sixteen slates before it was added, names above 30% claimed 34.7% and ",
+                "returned 26.0%. Shots on goal and time on ice were tested as multipliers ",
+                "and made it worse, so they are out."))
   })
   output$ngoal <- renderDT({
     x <- ngoal_tbl(); req(x)
@@ -12265,15 +12383,19 @@ server <- function(input, output, session) {
     nm <- ifelse(is.na(x$inj), sprintf('<span class="tm">%s</span>', x$pname),
                  sprintf('<span class="tm">%s</span><span class="qt dnp">%s</span>',
                          x$pname, x$inj))
+    # The dress chance is shown rather than folded away silently: a 40% beside a name is
+    # the reader's warning that this one is a line-up question, not a scoring question.
     tbl <- data.frame(
       Skater = nm,
       Pos = x$pos, Team = x$team,
       `Goal prob` = prob_pill(x$p, 0.55),
+      `In line-up` = sprintf("%.0f%%", 100 * x$dress),
+      `If he plays` = sprintf("%.0f%%", 100 * x$p_cond),
       Gm = x$n, G = x$g, Result = res,
       check.names = FALSE, stringsAsFactors = FALSE)
     datatable(tbl, rownames = FALSE, escape = FALSE, selection = "none",
               options = list(pageLength = 25, dom = "ftp", ordering = FALSE,
-                             columnDefs = list(list(targets = 3:5, className = "dt-right"))))
+                             columnDefs = list(list(targets = 3:7, className = "dt-right"))))
   }, server = FALSE)
   output$nleak <- renderUI({
     m <- nmodel()
@@ -12436,15 +12558,38 @@ server <- function(input, output, session) {
     pl <- x$state == "played"
     if (any(pl)) { x$yf[pl] <- as.integer(r$y_fg[j[pl]])
                    x$ya[pl] <- as.integer(r$y_any[j[pl]]) }
+    # This board has published a ranked list of probabilities since the day it was built
+    # and recorded not one of them. NFL and college touchdowns write to the prop ledger,
+    # NHL goals write to it, first basket wrote nothing -- so there was no way to answer
+    # "is it working?" except by eye, and by eye it looked fine because every game has
+    # exactly one first basket and the board lists exactly ten men, which makes 10%
+    # arrive on its own whatever the ranking does. A man who did not start did not get
+    # the first basket, so "dnp" is a settled nought here too.
+    dns <- x$state == "dnp"
+    if (any(dns)) { x$yf[dns] <- 0L; x$ya[dns] <- 0L }
+    gr <- pl | dns
+    if (any(gr)) {
+      tg <- stats::setNames(c(b$g$game_id, b$g$game_id), c(b$g$home, b$g$away))
+      tk2 <- stats::setNames(c(b$g$ko, b$g$ko), c(b$g$home, b$g$away))
+      for (mk in list(list("first_fg", x$p_fg, x$yf), list("first_score", x$p_any, x$ya)))
+        tryCatch(prop_record("nba", mk[[1]], unname(tg[x$team[gr]]),
+                             x$pid[gr], x$pname[gr], unname(tk2[x$team[gr]]),
+                             mk[[2]][gr], mk[[3]][gr], sprintf("nba-fb-v%d", NBA_VER)),
+                 error = function(e) NULL)
+    }
     x
   })
   output$bfb_sec <- renderUI({
     x <- bfb_tbl()
     if (is.null(x) || !nrow(x)) return(NULL)
-    k <- utils::head(x[order(-x$p_fg), ], 10L)
+    # x arrives ordered best-in-each-game first, so the top ten are ten separate games
+    # and ten live chances. Re-sorting on probability here would put the tally back on
+    # the old frame, where several of the ten were chasing one basket.
+    k <- utils::head(x, 10L)
+    ng <- length(unique(k$team)) %/% 2L
     tally <- if (any(!is.na(k$yf)))
-      sprintf(" \u00b7 top 10: %d first FG, %d first score",
-              sum(k$yf, na.rm = TRUE), sum(k$ya, na.rm = TRUE)) else ""
+      sprintf(" \u00b7 best pick in each of the top %d games: %d first FG, %d first score",
+              max(ng, 1L), sum(k$yf, na.rm = TRUE), sum(k$ya, na.rm = TRUE)) else ""
     tagList(div(class = "sec-hdr", sprintf("First basket \u2014 %d players%s",
                                            nrow(x), tally)),
             DTOutput("bfb"),
@@ -12460,9 +12605,16 @@ server <- function(input, output, session) {
                 "hour before tip-off, the five are taken as given and nobody else is listed. Rosters ",
                 "come from the team feed, ",
                 "because the season files that record who played are published a season behind. ",
-                "Walk-forward on 1,479 games from 2023 the top pick hit 12.9%, against 10% for ",
-                "picking a starter at random, and a game's stated chances sum to 1.02. A team ",
-                "strength term was tested and earned zero weight."))
+                "The list runs best name in each game first, then each game's second: one ",
+                "basket exists per game, so ten names sorted on probability alone covered only ",
+                "4.6 different games and most of them were chasing a basket one could win. ",
+                "Read down, not across. Walk-forward on 1,641 games the best pick in a game hit ",
+                "13.9% against 10.0% for taking a starter at random, and that is near the ",
+                "ceiling: once coin-flip noise is removed the real spread between starters is ",
+                "2.3 points about a 10% mean, which puts the league's best opener near 15% and ",
+                "makes this a 13-15% proposition at its best. Which side scores first is not ",
+                "predictable at all — across 37 teams the spread in scoring first is smaller ",
+                "than its own sampling noise — so a team strength term earns zero weight."))
   })
   output$bfb <- renderDT({
     x <- bfb_tbl(); req(x)
