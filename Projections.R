@@ -7283,6 +7283,16 @@ NHL_GS_RECENT <- 10L
 # 33.2% either way. It costs nothing and it stops the board lying about its own top end.
 NHL_GS_DRESS <- c(0.352, 0.352, 0.352, 0.432, 0.513, 0.605, 0.635, 0.721, 0.768, 0.972)
 
+# The ledger's label for this model, and it has to move when the model moves.
+#
+# It was sprintf("nhl-gs-v%d", NHL_VER), which tracks the DATA cache version and not the
+# model at all, so changing the probability changed nothing in the ledger. The rows
+# written before the line-up factor hold P(score | he dresses) for men who dressed; the
+# rows after hold P(score) for every man listed. Those are different quantities and
+# averaging them together measures neither -- which is how a board can be recalibrated
+# and its own ledger stay unable to tell. Bump this whenever the number changes meaning.
+NHL_GS_MODEL <- "nhl-gs-dress-v3"
+
 # Indexed by share of the recent window rather than raw count, so changing NHL_GS_RECENT
 # cannot silently misalign the table against it.
 nhl_dress_p <- function(ap, win = NHL_GS_RECENT) {
@@ -8448,6 +8458,9 @@ NBA_END_LAM  <- 20
 # at its best, not a 30% one.
 NBA_FB_KPL   <- 170
 NBA_FB_POS_MIN <- 200L   # starter-games before a position's own rate beats the global one
+# Same reasoning as NHL_GS_MODEL: the ledger's label tracks the model, not the data cache,
+# so shrinkage of 70 and shrinkage of 170 can be told apart when this is next measured.
+NBA_FB_MODEL <- "nba-fb-k170-v3"
 NBA_FB_BASE  <- c(C = 0.1309, F = 0.1009, G = 0.0908, PF = 0.0794,
                   PG = 0.0798, SF = 0.0851, SG = 0.0919)
 NBA_FB_RECENT <- 12L
@@ -12349,7 +12362,7 @@ server <- function(input, output, session) {
       tk2 <- stats::setNames(c(b$g$ko, b$g$ko), c(b$g$home, b$g$away))
       tryCatch(prop_record("nhl", "anytime_goal", unname(tg[x$team[gr]]),
                            x$pid[gr], x$pname[gr], unname(tk2[x$team[gr]]),
-                           x$p[gr], x$scored[gr], sprintf("nhl-gs-v%d", NHL_VER)),
+                           x$p[gr], x$scored[gr], NHL_GS_MODEL),
                error = function(e) NULL)
     }
     x
@@ -12574,7 +12587,7 @@ server <- function(input, output, session) {
       for (mk in list(list("first_fg", x$p_fg, x$yf), list("first_score", x$p_any, x$ya)))
         tryCatch(prop_record("nba", mk[[1]], unname(tg[x$team[gr]]),
                              x$pid[gr], x$pname[gr], unname(tk2[x$team[gr]]),
-                             mk[[2]][gr], mk[[3]][gr], sprintf("nba-fb-v%d", NBA_VER)),
+                             mk[[2]][gr], mk[[3]][gr], NBA_FB_MODEL),
                  error = function(e) NULL)
     }
     x
