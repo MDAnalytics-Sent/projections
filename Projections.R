@@ -5711,11 +5711,28 @@ RY_RIDGE <- 5
 # while weeks 11 and 12 carry 160 and 198. A flag has to come from a source that knows
 # before the event, so only RES, CUT, RET and TRD, which are season-level, are read off
 # the roster, and the rest of the judgement comes from the injury report.
+# Every cell below is the measured rate with its sample size, except the two marked
+# borrowed, which are NOT measurements and are not dressed up as any. back_limited has
+# three observations and back_dnp has none at all -- a man who has not played in three
+# weeks, carries no game designation and did not practise simply never occurred in 2026,
+# because by then a side gives him a designation. I first wrote 0.35 into that empty cell
+# out of nowhere, and it was holding two men on tonight's board. An invented number that
+# changes who gets published is worse than no cell, so each borrows from its nearest
+# well-measured neighbour instead: limited-practice-no-designation from Questionable,
+# which it resembles informationally, and did-not-practise from not-on-the-report, since a
+# man who has not practised in three weeks is at least as unlikely to play as one who has
+# vanished from the report. Both land below PLR_PLAY_MIN, which is the conservative side.
 PLR_PLAY <- c(
-  recent_full = 0.95, recent_limited = 0.94, recent_none = 0.84,
-  recent_dnp  = 0.90, recent_quest   = 0.66,
-  back_full   = 0.74, back_limited   = 0.60, back_none   = 0.16,
-  back_dnp    = 0.35, back_quest     = 0.67)
+  recent_full    = 0.95,  # n=353
+  recent_limited = 0.94,  # n= 63
+  recent_dnp     = 0.90,  # n= 14, thin
+  recent_none    = 0.84,  # n=2225
+  recent_quest   = 0.66,  # n=122
+  back_full      = 0.74,  # n= 27
+  back_quest     = 0.67,  # n= 36
+  back_limited   = 0.67,  # borrowed from back_quest (n=3 of its own)
+  back_dnp       = 0.16,  # borrowed from back_none  (n=0 of its own)
+  back_none      = 0.16)  # n=226
 PLR_PLAY_MIN  <- 0.30    # below this he is not put on the board at all
 PLR_ROS_OUT   <- c("RES", "CUT", "RET", "TRD", "EXE")   # season-level, knowable in advance
 
