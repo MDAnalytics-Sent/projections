@@ -5652,7 +5652,10 @@ plr_design <- function(d) {
 # a flat rate, calibrated within a few points in every band (games above 45%: 55.5%
 # predicted, 55.8% scored); the other positions are unchanged.
 PLR_TD_POS <- c("QB", "RB", "WR", "TE")
-PLR_VER    <- "td-qb-v2"
+# Moves when what the published number MEANS moves. It is "td-qb-v2" rows in the ledger
+# that hold P(scores | he plays); from here they hold P(scores), so the two must not be
+# averaged together when either is next measured.
+PLR_VER    <- "td-play-v3"
 TD_COLS <- c("is_QB", "is_RB", "is_TE", "f_opp_n", "f_touch", "exp_tgt", "exp_car", "qb_car", "qb_i5",
              "qb_td", "implied")
 RY_COLS <- c("is_RB", "is_TE", "f_tgt", "f_recyds", "f_ypt", "f_adot", "exp_tgt",
@@ -5660,6 +5663,97 @@ RY_COLS <- c("is_RB", "is_TE", "f_tgt", "f_recyds", "f_ypt", "f_adot", "exp_tgt"
 RY_LINES <- c(40, 60, 80)
 PLR_HALFLIFE <- 1
 RY_RIDGE <- 5
+
+# Will he play, and is the board allowed to notice he is back?
+#
+# Kenneth Walker III, 3 December 2026. A Chiefs running back, eleven games of usage, out
+# for weeks 10, 11 and 12, cleared and returning against the Rams tonight -- and absent
+# from all 310 rows of the week's touchdown board. Not ranked low. Absent. The Chiefs
+# backs listed instead were the men who filled in for him.
+#
+# Nothing was missing. The week-13 injury report we download every build says, for him:
+# report_status NA, practice_status "Full Participation in Practice". plr_avail below
+# would have passed him on both counts. He was thrown out one line earlier, by
+#
+#     x[x$f_opp_n >= PLR_MIN_OPP & (x$gp_recent == 1 | x$qb_start), ]
+#
+# which demands he appeared in one of the last PLR_RECENT_WEEKS = 3 weeks. He missed
+# exactly three. The window goes quiet precisely when a man is hurt, which is the same
+# defect as the quarterback start-count, the college quarterback window and the NBA
+# leading-man window -- and the "| x$qb_start" clause is the proof, because that is the
+# exemption added when this bug was found for quarterbacks. It was given to one position
+# and the hole was left open for the other three.
+#
+# Measured over 3,069 eligible player-weeks of 2026, byes removed, men on IR or cut
+# removed, men already ruled out removed, and using only what is knowable BEFORE kickoff:
+#
+#                                      played in last 3 wks      not seen in 3 wks
+#   no designation + full practice        95.2% (n=353)            74.1% (n=27)
+#   no designation + limited practice     93.7% (n= 63)              --
+#   Questionable                          65.6% (n=122)            66.7% (n=36)
+#   not on the injury report at all       83.6% (n=2225)           16.4% (n=226)
+#
+# Two things fall out. A returning man who is practising fully plays 74.1% of the time --
+# more often than a Questionable man the board already lists at full strength. And a
+# returning man who is not on the report at all plays 16.4%, so he is simply gone and
+# belongs out. Presence on the report, with practice participation, is the discriminator,
+# and it is published days ahead.
+#
+# The ledger had already been saying the probabilities were too high and nobody asked it:
+# over 3,493 graded NFL touchdown props it claimed 20.6% and delivered 16.6%, worst in the
+# 10-20% band at 14.7% claimed against 9.3%. That is what publishing P(scores | he plays)
+# under a heading that reads as P(scores) looks like once the ledger grades a man who did
+# not play as a miss, which it already did.
+#
+# One field here is deliberately NOT used. The weekly roster's INA status would be a
+# perfect predictor -- 0 of 547 such men played -- and it is worthless, because it is the
+# game-day inactive list stamped after kickoff: week 13 carries 0 INA rows this afternoon
+# while weeks 11 and 12 carry 160 and 198. A flag has to come from a source that knows
+# before the event, so only RES, CUT, RET and TRD, which are season-level, are read off
+# the roster, and the rest of the judgement comes from the injury report.
+PLR_PLAY <- c(
+  recent_full = 0.95, recent_limited = 0.94, recent_none = 0.84,
+  recent_dnp  = 0.90, recent_quest   = 0.66,
+  back_full   = 0.74, back_limited   = 0.60, back_none   = 0.16,
+  back_dnp    = 0.35, back_quest     = 0.67)
+PLR_PLAY_MIN  <- 0.30    # below this he is not put on the board at all
+PLR_ROS_OUT   <- c("RES", "CUT", "RET", "TRD", "EXE")   # season-level, knowable in advance
+
+plr_play_p <- function(ros, inj, season_, week_, pid, team, recent) {
+  n <- length(pid)
+  wk <- rep_len(as.integer(week_), n)
+  rc <- rep_len(as.logical(recent), n); rc[is.na(rc)] <- FALSE
+  rs <- rep(NA_character_, n); pr <- rep(NA_character_, n)
+  if (!is.null(inj) && nrow(inj) > 0) {
+    q <- inj[inj$season == season_, , drop = FALSE]
+    if (nrow(q) > 0) {
+      j <- match(paste(wk, pid), paste(q$week, q$gsis_id))
+      rs <- q$report_status[j]
+      if ("practice_status" %in% names(q)) pr <- q$practice_status[j]
+    }
+  }
+  cls <- ifelse(!is.na(rs) & nzchar(rs) & rs == "Questionable", "quest",
+         ifelse(!is.na(pr) & grepl("Full", pr), "full",
+         ifelse(!is.na(pr) & grepl("Limited", pr), "limited",
+         ifelse(!is.na(pr) & grepl("Did Not", pr), "dnp", "none"))))
+  p <- unname(PLR_PLAY[paste0(ifelse(rc, "recent_", "back_"), cls)])
+  p[is.na(p)] <- ifelse(rc[is.na(p)], PLR_PLAY[["recent_none"]], PLR_PLAY[["back_none"]])
+  # Ruled out is ruled out, and it is checked FIRST in meaning even though it reads last.
+  # Without this the fall-through scored a man by his practice line instead: the Chiefs'
+  # week-13 report put Jaylon Moore at 0.94 and Trey Smith at 0.90 while both were listed
+  # Out. plr_avail drops them a line later so the board never showed it, which is exactly
+  # how a wrong number survives -- correct by accident, one edit away from being published.
+  p[!is.na(rs) & rs %in% INJ_OUT] <- 0
+  # season-level roster states only -- never INA, for the reason given above
+  if (!is.null(ros) && nrow(ros) > 0) {
+    cur <- ros[ros$season == season_, , drop = FALSE]
+    if (nrow(cur) > 0) {
+      st <- cur$status[match(paste(wk, pid), paste(cur$week, cur$gsis_id))]
+      p[!is.na(st) & st %in% PLR_ROS_OUT] <- 0
+    }
+  }
+  pmin(pmax(p, 0), 1)
+}
 
 plr_avail <- function(ros, inj, season_, week_, pid, team) {
   n <- length(pid)
@@ -5868,18 +5962,32 @@ project_players <- function(d, m, s, g, cutoff) {
   recent <- unique(h$pid[wkey %in% top])
   x$gp_recent <- as.integer(x$pid %in% recent)
   x <- keep_qb_starter(x, d$sch)
-  x <- x[x$f_opp_n >= PLR_MIN_OPP & (x$gp_recent == 1 | x$qb_start), ]
+  # What the week's own injury report says about him, before any window gets a vote.
+  x$p_play <- plr_play_p(ros, d$inj, s, x$week, x$pid, x$team_now, x$gp_recent == 1)
+  # A man the window has not seen is kept when the report says he is back -- practising,
+  # not ruled out. That is the Walker case, and it is a better bet to play than a
+  # Questionable man the board never questioned.
+  x <- x[x$f_opp_n >= PLR_MIN_OPP &
+         (x$gp_recent == 1 | x$qb_start | x$p_play >= PLR_PLAY_MIN), ]
   if (nrow(x) == 0) return(NULL)
   x <- x[plr_avail(ros, d$inj, s, x$week, x$pid, x$team_now), ]
   if (nrow(x) == 0) return(NULL)
   x$inj_tag <- plr_flag(d$inj, s, x$week, x$pid)
-  x$p_td <- as.numeric(predict(m$td, newdata = x, type = "response"))
+  # The model is fitted on men who played, so it returns P(scores | he plays). The chance
+  # he plays is the missing factor, and the ledger has been quietly paying for its absence.
+  x$p_td_cond <- as.numeric(predict(m$td, newdata = x, type = "response"))
+  x$p_td <- x$p_td_cond * x$p_play
   Xr <- as.matrix(x[, RY_COLS]); Xr[!is.finite(Xr)] <- 0
-  x$p_ry <- pmax(ridge_predict(m$ry, Xr), 0)
+  # expected yards, not yards-if-he-plays: a man who does not play gains none
+  x$p_ry_cond <- pmax(ridge_predict(m$ry, Xr), 0)
+  x$p_ry <- x$p_ry_cond * x$p_play
   for (l in RY_LINES) {
     nm <- paste0("o", l)
+    # Fitted on the conditional yardage, so it is fed the conditional yardage and the
+    # chance he plays is applied to the answer. Scaling the input instead would hand the
+    # model a number from a distribution it was never fitted on.
     x[[nm]] <- as.numeric(predict(m$over[[nm]],
-                 newdata = data.frame(lp = log1p(x$p_ry)), type = "response"))
+                 newdata = data.frame(lp = log1p(x$p_ry_cond)), type = "response")) * x$p_play
   }
   x
 }
@@ -7152,7 +7260,10 @@ plr_name <- function(d, team, pname, tag) {
 
 PLR_KEEP <- c("game_id","pid","pname","pos","season","week","kickoff","p_td","p_ry",
               "o40","o60","o80","f_opp_n","f_rz_opp","f_i5_opp","f_tgt","f_ypt","implied",
-              "gp_season","inj_tag")
+              "gp_season","inj_tag",
+              # frozen with the pick, so a locked row can still be read apart later: what
+              # the model said if he played, and what the report said about him playing
+              "p_play","p_td_cond")
 
 settle_players <- function(d, m, s, g, now) {
   if (nrow(g) == 0) return(NULL)
@@ -11499,6 +11610,10 @@ server <- function(input, output, session) {
       Pos = x$pos,
       Opp = sprintf('%s<span class="tm">%s</span>', vapply(x$oppt, function(t) badge(d, t), ""), nick(x$oppt)),
       `TD prob` = prob_bar(x$p_td),
+      # Shown, not folded away: a man back from three weeks out belongs on the board, and
+      # the reader is owed the fact that the number already carries his chance of playing.
+      Plays = if (is.null(x$p_play)) "" else
+        ifelse(is.na(x$p_play), "—", sprintf("%.0f%%", 100 * x$p_play)),
       `Opp/gm` = sprintf("%.1f", x$f_opp_n),
       `RZ/gm` = sprintf("%.1f", x$f_rz_opp),
       `Goal line/gm` = sprintf("%.1f", x$f_i5_opp),
@@ -11508,7 +11623,7 @@ server <- function(input, output, session) {
       check.names = FALSE, stringsAsFactors = FALSE)
     datatable(tbl, rownames = FALSE, escape = FALSE,
               options = list(pageLength = 25, dom = "ftp", ordering = FALSE,
-                columnDefs = list(list(targets = 4:8, className = "dt-right"),
+                columnDefs = list(list(targets = 4:9, className = "dt-right"),
                                   list(targets = 3, width = "130px"))))
   }, server = FALSE)
 
