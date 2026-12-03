@@ -8659,7 +8659,9 @@ NBA_MODEL    <- sprintf("nba-marg-v%d", NBA_VER)
 # It is fetched and cached here. Nothing reads it yet, and no projection moves on it,
 # because what a missing starter is worth in this sport has not been measured and this
 # file does not adjust a number on an assumption.
-CBB_VER      <- 1L
+# 2: the rating target stopped being the margin as played. Cached rows keyed on this are
+# no longer comparable, so it moves.
+CBB_VER      <- 2L
 CBB_SEASONS  <- 2024:2027    # ESPN labels a season by the year it ends
 CBB_LAM      <- 2            # ridge penalty; 71.1% at 2, 70.1% at 10, 65.1% at 100
 CBB_HL       <- 400          # days of half-life on the decay
@@ -8669,8 +8671,67 @@ CBB_MAX_SD   <- 12.09        # residual sd, for turning a margin into a probabil
 CBB_CONF_CAP <- 0.97         # no college basketball game is a lock
 CBB_TIGHT    <- 10           # a game projected inside this is "competitive"
 CBB_GAME_MIN <- 135L         # minutes after tip a game is treated as over
-CBB_MODEL    <- sprintf("cbb-ridge-v%d", CBB_VER)
+CBB_MODEL    <- sprintf("cbb-luck-per100-v%d", CBB_VER)
 CBB_LEDGER   <- file.path(LEDGER_DIR, "cbb_predictions.rds")
+# What repeats, and what does not.
+#
+# The rating was fitted on the final margin and nothing else, which means a side that
+# shot 60% from three for one night carried that night in its rating for a season. So the
+# question is which parts of a box score are a team and which are a Tuesday. Measured on
+# 37,650 team-games across 2024-26, splitting each team's season into odd and even games
+# -- a split a trend cannot fake -- and correlating the two halves:
+#
+#   3-point ATTEMPT rate                r = +0.886
+#   offensive rebound %                 r = +0.765
+#   turnover rate                       r = +0.668
+#   opponent free-throw rate            r = +0.668
+#   2-point %                           r = +0.624
+#   effective FG%                       r = +0.617
+#   free-throw RATE (FTA/FGA)           r = +0.594
+#   defensive rebound %                 r = +0.534
+#   free-throw %                        r = +0.515
+#   opponent effective FG%              r = +0.501
+#   3-POINT %                           r = +0.281
+#   OPPONENT 3-point %                  r = +0.174
+#
+# The sharpest line in that table is the first against the eleventh: how often a side
+# shoots threes is almost perfectly repeatable, and whether they go in is barely. A rating
+# built on points conflates the two and treats a hot night as evidence of quality.
+#
+# So the target keeps every attempt exactly as it happened and regresses only the make
+# rate, by how little it repeats. Free throws get the same treatment -- the user's point
+# that an uncontested shot ought to be the most repeatable thing on the floor is half
+# right: FT% does repeat (r = .515), far better than three-point shooting, so it is
+# regressed far less.
+#
+# Walk-forward over 9,951 games, rating on games before each week and judging the week
+# after: 69.68% of sides correct on the margin as played, 70.09% with the three-point luck
+# regressed, 70.24% with free throws as well and the whole thing on a per-possession
+# footing. Paired on the same games that is 300 flips to right against 244 the other way,
+# McNemar p = 0.018, and the mean absolute error on the margin falls from 9.586 to 9.571.
+# A real gain and a small one, which is what it should be: a two-season window already
+# averages most shooting luck away, and the adjustment only reaches what is left.
+#
+# What did NOT earn a place, measured honestly, is worth recording because it is the
+# obvious next idea. Rating each tangible separately -- offensive rebound rate, turnover
+# rate, free-throw rate, eFG%, three-point attempt rate -- and adding those ratings
+# alongside the margin rating earns large t-statistics on genuine out-of-sample pairs
+# (rebounds +5.87, eFG +6.93, turnovers -4.10, free-throw rate +2.79) and does not improve
+# side selection at all: 70.29% against 70.51%, 74 flips right against 87 wrong, p = 0.34.
+# They are real skills and the scoreline already contains them, because rebounds and
+# turnovers produce points and points are the margin. The margin needs help with its own
+# noise, not with its own content.
+#
+# One warning for whoever revisits this. Fitted the lazy way -- weights fitted on games
+# inside the rating window -- the same tangibles score t = +16.04 for eFG% and t = +10.46
+# for rebounds and then predict WORSE than margin alone. The ratings already knew those
+# outcomes. Pass 1 of the backtest now builds each week's design from ratings that predate
+# it and pass 2 fits weights only on weeks that have already resolved.
+CBB_L3       <- 0.338        # league 3-point rate, 18,825 games
+CBB_LFT      <- 0.719        # league free-throw rate
+CBB_TSD3     <- 0.0160       # true between-team sd of 3P%, noise removed
+CBB_TSDFT    <- 0.0302       # and of FT%, which repeats three times better
+CBB_REL_BOX  <- "espn_mens_college_basketball_team_boxscores"
 CBB_REL_SCH  <- "espn_mens_college_basketball_schedules"
 CBB_REL_ROS  <- "espn_mens_college_basketball_game_rosters"
 CBB_SCORE_DAYS <- 3L         # days back the live scoreboard is asked who won
@@ -8746,6 +8807,14 @@ cbb_load <- function() {
   # Said once per run, not once per day page.
   if (!isTRUE(.cbb_gk$said)) {
     .cbb_gk$said <- TRUE
+    bn <- attr(sch, "box_n") %||% 0L
+    nsc <- sum(sch$has_score %in% TRUE)
+    mlog(sprintf(paste0("CBB target | %d of %d completed game(s) have a box score, so the ",
+                        "rating runs on margin with three-point and free-throw luck ",
+                        "regressed, per 100 possessions; the other %d keep the margin as ",
+                        "played | 3P repeats at r=.281 and the attempt rate at r=.886, ",
+                        "which is why only the make rate is touched"),
+                 bn, nsc, max(nsc - bn, 0L)))
     cur <- sch[sch$season == max(CBB_SEASONS), , drop = FALSE]
     fin <- cur[cur$has_score %in% TRUE, , drop = FALSE]
     td  <- as.Date(format(now_et(), "%Y-%m-%d"))
@@ -8789,6 +8858,12 @@ cbb_sync <- function(force = FALSE) {
     sf <- cbb_path("sched", y)
     if (force || (y >= cur - 1L && age_min(sf) > SDV_REFRESH_MIN)) unlink(sf)
     sdv_fetch(CBB_REL_SCH, sprintf("mbb_schedule_%d.rds", y), sf)
+    # The shot mix, for the luck adjustment. Same refresh rule as the schedule, for the
+    # same reason -- a frozen copy here would quietly stop adjusting recent games while
+    # the board carried on looking live. About 1MB a season.
+    bf <- cbb_path("box", y)
+    if (force || (y >= cur - 1L && age_min(bf) > SDV_REFRESH_MIN)) unlink(bf)
+    sdv_fetch(CBB_REL_BOX, sprintf("team_box_%d.rds", y), bf)
     # Rosters only for seasons that can still inform a lineup: ~9MB a season and nothing
     # reads an old one.
     if (y >= cur - 1L) {
@@ -8846,7 +8921,53 @@ cbb_sched <- function() {
   z <- cbb_overlay_scores(z)
   z$marg <- ifelse(z$has_score, z$home_score - z$away_score, NA_real_)
   z$final_at <- z$ko + CBB_GAME_MIN * 60
+  z <- cbb_join_box(z)
   z[!is.na(z$date), , drop = FALSE]
+}
+
+# The shot mix behind each final score: attempts, makes and possessions for both sides.
+# Only what the luck adjustment needs, so a missing release costs the adjustment and
+# nothing else -- the margin is still there and cbb_rate falls back to it per game.
+cbb_join_box <- function(z) {
+  for (cc in c("h_tpm","h_tpa","h_ftm","h_fta","a_tpm","a_tpa","a_ftm","a_fta","poss"))
+    z[[cc]] <- NA_real_
+  nb <- 0L
+  for (y in CBB_SEASONS) {
+    f <- cbb_path("box", y); if (!file.exists(f)) next
+    d <- tryCatch(as.data.frame(readRDS(f)), error = function(e) NULL)
+    need <- c("game_id","team_id","team_home_away","field_goals_attempted",
+              "three_point_field_goals_made","three_point_field_goals_attempted",
+              "free_throws_made","free_throws_attempted","offensive_rebounds",
+              "total_turnovers")
+    if (is.null(d) || !nrow(d) || !all(need %in% names(d))) next
+    n <- function(cc) suppressWarnings(as.numeric(d[[cc]]))
+    b <- data.frame(game_id = as.character(d$game_id),
+                    side = ifelse(d$team_home_away == "home", "h", "a"),
+                    tpm = n("three_point_field_goals_made"),
+                    tpa = n("three_point_field_goals_attempted"),
+                    ftm = n("free_throws_made"), fta = n("free_throws_attempted"),
+                    poss = n("field_goals_attempted") - n("offensive_rebounds") +
+                           n("total_turnovers") + 0.475 * n("free_throws_attempted"),
+                    stringsAsFactors = FALSE)
+    b <- b[stats::complete.cases(b), , drop = FALSE]
+    if (!nrow(b)) next
+    for (sd0 in c("h", "a")) {
+      s <- b[b$side == sd0, , drop = FALSE]
+      j <- match(z$game_id, s$game_id)
+      k <- which(!is.na(j))
+      if (!length(k)) next
+      z[[paste0(sd0, "_tpm")]][k] <- s$tpm[j[k]]
+      z[[paste0(sd0, "_tpa")]][k] <- s$tpa[j[k]]
+      z[[paste0(sd0, "_ftm")]][k] <- s$ftm[j[k]]
+      z[[paste0(sd0, "_fta")]][k] <- s$fta[j[k]]
+      if (sd0 == "h") z$poss[k] <- s$poss[j[k]]
+      else z$poss[k] <- rowMeans(cbind(z$poss[k], s$poss[j[k]]), na.rm = TRUE)
+    }
+    nb <- nb + nrow(s)
+  }
+  z$poss[!is.finite(z$poss) | z$poss < 40 | z$poss > 110] <- NA_real_
+  attr(z, "box_n") <- sum(!is.na(z$h_tpa) & z$has_score)
+  z
 }
 
 # Teams with a real schedule. Everyone else is a guarantee-game visitor who cannot be
@@ -8875,6 +8996,41 @@ cbb_rateable <- function(sch, at = NULL) {
 
 # Ridge on a difference design over a decayed two-season window, so last season is
 # evidence on one scale rather than a prior bolted onto a differently-centred fit.
+# The margin a game deserved, on a per-possession footing.
+#
+# Attempts stand; only the make rate is pulled toward what the side has actually shown it
+# can shoot, weighted by how much evidence there is. The weight is the usual signal-to-
+# noise one, true variance over true plus sampling variance, so a side with 500 three-point
+# attempts behind it keeps about a third of its own rate and a side with 50 keeps almost
+# none. Every rate here is computed from h alone, which is the window of games before the
+# rating date, so nothing looks forward.
+cbb_target <- function(h) {
+  if (!all(c("h_tpa","a_tpa","poss") %in% names(h))) return(h$marg)
+  tm <- c(h$home, h$away)
+  s3m <- tapply(c(h$h_tpm, h$a_tpm), tm, sum, na.rm = TRUE)
+  s3a <- tapply(c(h$h_tpa, h$a_tpa), tm, sum, na.rm = TRUE)
+  sfm <- tapply(c(h$h_ftm, h$a_ftm), tm, sum, na.rm = TRUE)
+  sfa <- tapply(c(h$h_fta, h$a_fta), tm, sum, na.rm = TRUE)
+  v3 <- CBB_TSD3^2; vf <- CBB_TSDFT^2
+  w3 <- v3 / (v3 + CBB_L3  * (1 - CBB_L3)  / pmax(s3a, 1))
+  wf <- vf / (vf + CBB_LFT * (1 - CBB_LFT) / pmax(sfa, 1))
+  p3 <- w3 * (s3m / pmax(s3a, 1)) + (1 - w3) * CBB_L3
+  pf <- wf * (sfm / pmax(sfa, 1)) + (1 - wf) * CBB_LFT
+  g <- function(v, k) { x <- unname(v[as.character(k)]); x }
+  p3h <- g(p3, h$home); p3a <- g(p3, h$away)
+  pfh <- g(pf, h$home); pfa <- g(pf, h$away)
+  p3h[!is.finite(p3h)] <- CBB_L3; p3a[!is.finite(p3a)] <- CBB_L3
+  pfh[!is.finite(pfh)] <- CBB_LFT; pfa[!is.finite(pfa)] <- CBB_LFT
+  luck <- 3 * ((h$h_tpm - h$h_tpa * p3h) - (h$a_tpm - h$a_tpa * p3a)) +
+          1 * ((h$h_ftm - h$h_fta * pfh) - (h$a_ftm - h$a_fta * pfa))
+  y <- h$marg - luck
+  # a game whose box score never arrived keeps its margin as played, unadjusted
+  y[!is.finite(y)] <- h$marg[!is.finite(y)]
+  pz <- h$poss; pz[!is.finite(pz)] <- stats::median(h$poss, na.rm = TRUE)
+  if (!all(is.finite(pz))) return(y)
+  100 * y / pz
+}
+
 cbb_rate <- function(h, at, lam = CBB_LAM) {
   if (is.null(h) || !nrow(h)) return(NULL)
   w <- 2^(-as.numeric(as.Date(at) - h$date) / CBB_HL)
@@ -8887,12 +9043,18 @@ cbb_rate <- function(h, at, lam = CBB_LAM) {
     x = c(rep(1, n), rep(-1, n), ifelse(h$neutral, 0, 1)),
     dims = c(n, m + 1L))
   Aw <- A * sqrt(w)
+  y <- cbb_target(h)
+  if (length(y) != n || !all(is.finite(y))) y <- h$marg
   b <- tryCatch(as.numeric(Matrix::solve(Matrix::crossprod(Aw) + lam * Matrix::Diagonal(m + 1L),
-                                        Matrix::crossprod(Aw, h$marg * sqrt(w)))),
+                                        Matrix::crossprod(Aw, y * sqrt(w)))),
                 error = function(e) NULL)
   if (is.null(b) || !all(is.finite(b))) return(NULL)
+  # Ratings are now per 100 possessions, so turning one into points needs a pace. Each
+  # side's own average from the window, which cbb_predict reads back.
+  pace <- tapply(c(h$poss, h$poss), c(h$home, h$away), mean, na.rm = TRUE)
   list(r = stats::setNames(b[seq_len(m)], tl), hfa = b[m + 1L], n = n,
-       gp = table(c(h$home, h$away)))
+       gp = table(c(h$home, h$away)), pace = pace,
+       lp = stats::median(h$poss, na.rm = TRUE), per100 = !identical(y, h$marg))
 }
 
 # The projection for one slate, from games played before it.
@@ -8907,6 +9069,16 @@ cbb_predict <- function(sch, g, at) {
   g <- g[have, , drop = FALSE]
   if (!nrow(g)) return(NULL)
   pred <- unname(m$r[g$home]) - unname(m$r[g$away]) + ifelse(g$neutral, 0, m$hfa)
+  # The rating is per 100 possessions now, so it is scaled by the pace the two sides are
+  # expected to play at. A slow side is worth fewer points than a fast one at the same
+  # efficiency, and the old margin rating silently credited both the same.
+  if (isTRUE(m$per100)) {
+    ph <- unname(m$pace[as.character(g$home)]); pa <- unname(m$pace[as.character(g$away)])
+    ex <- rowMeans(cbind(ph, pa), na.rm = TRUE)
+    ex[!is.finite(ex)] <- m$lp
+    if (!is.finite(m$lp)) ex[!is.finite(ex)] <- 68
+    pred <- pred * ex / 100
+  }
   p <- stats::pnorm(pred / CBB_MAX_SD)
   p <- pmin(pmax(p, 1 - CBB_CONF_CAP), CBB_CONF_CAP)
   data.frame(game_id = g$game_id, season = g$season, date = g$date,
