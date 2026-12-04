@@ -1358,9 +1358,9 @@
 "NHL","401892846","2026-12-04 00:00:00","San Jose @ New York","New York","home",0.5926,0.6092,1.571,-0.0688,"DraftKings","2026-12-03 23:55:57","W",0.571
 "NHL","401892844","2026-12-04 00:00:00","New Jersey @ Ottawa","New Jersey","away",0.5273,0.4365,2.2,0.1601,"DraftKings","2026-12-03 23:55:57","W",1.2
 "NHL","401892843","2026-12-04 00:00:00","Florida @ Toronto","Florida","away",0.535,0.583,1.645,-0.1199,"DraftKings","2026-12-03 23:55:57","W",0.645
-"NBA","401910086","2026-12-04 00:30:00","Washington Wizards @ Miami Heat","Miami Heat","home",0.7398,0.7771,1.236,-0.0854,"DraftKings","2026-12-04 00:22:27",NA,NA
-"NHL","401892847","2026-12-04 00:30:00","New York @ Philadelphia","Philadelphia","home",0.5142,0.4957,1.926,-0.0098,"DraftKings","2026-12-04 00:22:27",NA,NA
-"NBA","401910087","2026-12-04 01:00:00","Cleveland Cavaliers @ Chicago Bulls","Cleveland Cavaliers","away",0.5378,0.6265,1.532,-0.1762,"DraftKings","2026-12-04 00:51:49",NA,NA
+"NBA","401910086","2026-12-04 00:30:00","Washington Wizards @ Miami Heat","Miami Heat","home",0.7398,0.7771,1.236,-0.0854,"DraftKings","2026-12-04 00:22:27","W",0.236
+"NHL","401892847","2026-12-04 00:30:00","New York @ Philadelphia","Philadelphia","home",0.5142,0.4957,1.926,-0.0098,"DraftKings","2026-12-04 00:22:27","L",-1
+"NBA","401910087","2026-12-04 01:00:00","Cleveland Cavaliers @ Chicago Bulls","Cleveland Cavaliers","away",0.5378,0.6265,1.532,-0.1762,"DraftKings","2026-12-04 00:51:49","W",0.532
 "NFL","401873096","2026-12-04 01:15:00","Chiefs @ Rams","Rams","home",0.5708,0.511,1.877,0.0714,"DraftKings","2026-12-04 00:51:49",NA,NA
 "NHL","401892849","2026-12-04 01:00:00","Chicago @ Nashville","Nashville","home",0.6177,0.6369,1.505,-0.0703,"DraftKings","2026-12-04 00:51:49",NA,NA
 "NHL","401892851","2026-12-04 01:00:00","Washington @ Edmonton","Edmonton","home",0.5051,0.5174,1.847,-0.0669,"DraftKings","2026-12-04 00:51:49",NA,NA
