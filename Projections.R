@@ -4571,8 +4571,16 @@ PLR_RECENT_WEEKS <- 3
 
 pbp_file   <- function(y) file.path(CACHE_DIR, sprintf("pbp_v%d_%d.rds", CACHE_VER, y))
 plr_file   <- function(y) file.path(CACHE_DIR, sprintf("plr_v%d_%d.rds", CACHE_VER, y))
-ros_file   <- function()  file.path(CACHE_DIR, sprintf("ros_v%d.rds", CACHE_VER))
-inj_file   <- function()  file.path(CACHE_DIR, sprintf("inj_v%d.rds", CACHE_VER))
+# A cache keyed only on CACHE_VER survives a change to the COLUMNS its downloader keeps,
+# and then the change is inert. download_injuries was widened to keep full_name, position
+# and report_primary_injury, and the next build still read inj_v7.rds -- the old frame,
+# the old columns -- so the guard that wants full_name went on failing and the log went on
+# printing "0 from the weekly report". Nothing was wrong with the fix; the build never saw
+# it. These two carry their own schema tag so widening what they keep rolls them, and only
+# them, rather than forcing several gigabytes of play-by-play to download again.
+INJ_SCHEMA <- 2L   # 2: full_name, position, report_primary_injury kept
+ros_file   <- function()  file.path(CACHE_DIR, sprintf("ros_v%d_s%d.rds", CACHE_VER, INJ_SCHEMA))
+inj_file   <- function()  file.path(CACHE_DIR, sprintf("inj_v%d_s%d.rds", CACHE_VER, INJ_SCHEMA))
 pbp_miss   <- function(y) file.path(CACHE_DIR, sprintf("pbp_v%d_%d.miss", CACHE_VER, y))
 sched_file <- function()  file.path(CACHE_DIR, sprintf("schedules_v%d.rds", CACHE_VER))
 teams_file <- function()  file.path(CACHE_DIR, sprintf("teams_v%d.rds", CACHE_VER))
