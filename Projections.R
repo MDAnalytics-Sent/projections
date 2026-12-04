@@ -8731,6 +8731,75 @@ CBB_L3       <- 0.338        # league 3-point rate, 18,825 games
 CBB_LFT      <- 0.719        # league free-throw rate
 CBB_TSD3     <- 0.0160       # true between-team sd of 3P%, noise removed
 CBB_TSDFT    <- 0.0302       # and of FT%, which repeats three times better
+# PLAY-BY-PLAY: four things tried, all measured, none kept. Written down in full so the
+# next person does not spend the evening finding out the same thing.
+#
+# The release carries 83MB a season and it is genuinely rich: every field-goal attempt
+# with coordinates (100% coverage on 2026 and on the current season, 25% on 2025, none at
+# all on 2024), the running score and seconds remaining on every play, and the athlete on
+# every play. It looks like it must beat a box score, and it does not.
+#
+# 1. SHOT LOCATION. Valuing each attempt by where it came from instead of whether it went
+#    in. The buckets are real and the spread is large -- a 14-19 foot jumper is worth
+#    0.743 points and a corner three 1.067, and a box score calls both "a shot":
+#      0-3 dunk/tip 1.558 | 0-3 layup 1.275 | 21.5-23.5 three 1.067 | 23.5-26 three 1.022
+#      3-8 layup 1.029 | 26+ three 0.960 | 3-8 jumper 0.800 | 8-14 jumper 0.770
+#      14-19 jumper 0.743
+#    And the persistence is exactly as hoped. Over 1.1M located attempts, odd games
+#    against even games, per attempt so pace cannot drive it:
+#      where the attempts came from  r = +0.801
+#      whether they went in          r = +0.612
+#    So shot selection is the more repeatable half, which is the whole premise. Then the
+#    backtest: 68.80% of sides on the live target, 66.32% valuing every shot by location.
+#    250 games right where the live target was wrong against 356 the other way,
+#    p = 1.9e-05 -- significantly WORSE, not a wash.
+#    The reason is in the persistence table itself and I had read past it. Shot result
+#    repeats at +0.612. Making shots is mostly SKILL, not luck, so valuing every attempt
+#    at the league rate for its location throws away a real and large thing to remove a
+#    smaller one. A side shooting 38% from three is not lucky, it is good.
+#
+# 2. DIFFICULTY PLUS THE DEMONSTRATED EDGE. The obvious repair: keep the location value
+#    and add back the edge a side has actually shown over it, shrunk by how much of the
+#    edge is real. That edge repeats at r = +0.575, a full-season reliability of 0.730, so
+#    73% of it is kept. Result 68.05% against 68.80%, p = 0.14. Still worse. A 50/50 blend
+#    of location and scoreboard: 68.52%, p = 0.49. A wash at best.
+#    What is already live does the same job more cheaply: it regresses each side's make
+#    rate toward its OWN demonstrated rate weighted by evidence, which captures the
+#    de-noising without discarding the skill.
+#
+# 3. GARBAGE TIME. 11.1% of attempts come with the game already out of reach (a gap wider
+#    than 10 + 0.02 x seconds remaining -- about 24 up with eleven minutes left). Dropping
+#    them changes persistence by nothing at all: shot quality +0.801 to +0.797, shot result
+#    +0.612 to +0.589. On the board it was 66.56% against 66.32%, which is to say it did
+#    not rescue anything either.
+#
+# 4. WHO IS ON THE FLOOR. The one angle this project's own evidence said should pay, since
+#    every real win this month came from availability. College basketball has no injury
+#    report -- the NCAA mandates no disclosure and ESPN returns zero injury groups for
+#    every college team, established earlier here -- so the play-by-play is the ONLY way to
+#    see that a side is missing someone.
+#    The effect is real. Measuring each side's share of its previous ten games' involvement
+#    that is present tonight, and regressing the margin residual on the gap between the two
+#    sides: +6.14 points per unit, se 1.94, t = +3.17, p = 0.0016. A side missing a tenth
+#    of its recent involvement underperforms its rating by 0.6 points, and the tenth
+#    percentile is missing 56% of it.
+#    But that uses the line-up that actually played, which is hindsight. Forecasting it
+#    from who appeared in the last three games -- the only thing available before tip-off,
+#    and the same shape as the NHL dress-probability fix -- gives 67.61% against 67.05%
+#    with 183 flips right against 165 wrong, p = 0.36, and on the 382 games where the
+#    forecast line-ups differ by more than 10% it is 71.47% against 71.73%, i.e. no help
+#    exactly where it should help most. The walk-forward coefficient also fits at +18.97
+#    against the hindsight +6.14, which is a fit chasing residual noise.
+#    So: the effect exists and is not forecastable without a pre-game line-up source. If
+#    one ever appears for college basketball it is worth 0.6 to 1.8 points. For the three
+#    professional boards the source already exists and is already used, which is what the
+#    NFL play-probability and NHL dress-probability work this month was.
+#
+# The summary, because it is the useful part: play-by-play makes the DESCRIPTION of a game
+# better and the PREDICTION of the next one no better. What it adds -- shot difficulty,
+# score state -- is either already inside the scoreline or is skill that should not be
+# averaged away. The one thing it holds that the scoreline genuinely does not know is who
+# will be on the floor tonight, and for college that cannot be known in advance at all.
 CBB_REL_BOX  <- "espn_mens_college_basketball_team_boxscores"
 CBB_REL_SCH  <- "espn_mens_college_basketball_schedules"
 CBB_REL_ROS  <- "espn_mens_college_basketball_game_rosters"
