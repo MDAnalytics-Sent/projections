@@ -1354,10 +1354,10 @@
 "NHL","401892842","2026-12-03 02:30:00","Winnipeg @ Utah","Utah","home",0.5748,0.5217,1.833,0.0538,"DraftKings","2026-12-03 02:29:54","W",0.833
 "NBA","401910084","2026-12-03 03:30:00","Minnesota Timberwolves @ LA Clippers","Minnesota Timberwolves","away",0.7667,0.6047,1.588,0.2177,"DraftKings","2026-12-03 03:29:56","W",0.588
 "NHL","401892845","2026-12-04 00:00:00","Colorado @ Detroit","Colorado","away",0.53,0.5635,1.704,-0.0967,"DraftKings","2026-12-03 23:55:57","W",0.704
-"NHL","401892848","2026-12-04 00:00:00","Columbus @ Carolina","Carolina","home",0.6961,0.7136,1.345,-0.0639,"DraftKings","2026-12-03 23:55:57",NA,NA
-"NHL","401892846","2026-12-04 00:00:00","San Jose @ New York","New York","home",0.5926,0.6092,1.571,-0.0688,"DraftKings","2026-12-03 23:55:57",NA,NA
+"NHL","401892848","2026-12-04 00:00:00","Columbus @ Carolina","Carolina","home",0.6961,0.7136,1.345,-0.0639,"DraftKings","2026-12-03 23:55:57","L",-1
+"NHL","401892846","2026-12-04 00:00:00","San Jose @ New York","New York","home",0.5926,0.6092,1.571,-0.0688,"DraftKings","2026-12-03 23:55:57","W",0.571
 "NHL","401892844","2026-12-04 00:00:00","New Jersey @ Ottawa","New Jersey","away",0.5273,0.4365,2.2,0.1601,"DraftKings","2026-12-03 23:55:57","W",1.2
-"NHL","401892843","2026-12-04 00:00:00","Florida @ Toronto","Florida","away",0.535,0.583,1.645,-0.1199,"DraftKings","2026-12-03 23:55:57",NA,NA
+"NHL","401892843","2026-12-04 00:00:00","Florida @ Toronto","Florida","away",0.535,0.583,1.645,-0.1199,"DraftKings","2026-12-03 23:55:57","W",0.645
 "NBA","401910086","2026-12-04 00:30:00","Washington Wizards @ Miami Heat","Miami Heat","home",0.7398,0.7771,1.236,-0.0854,"DraftKings","2026-12-04 00:22:27",NA,NA
 "NHL","401892847","2026-12-04 00:30:00","New York @ Philadelphia","Philadelphia","home",0.5142,0.4957,1.926,-0.0098,"DraftKings","2026-12-04 00:22:27",NA,NA
 "NBA","401910087","2026-12-04 01:00:00","Cleveland Cavaliers @ Chicago Bulls","Cleveland Cavaliers","away",0.5378,0.6265,1.532,-0.1762,"DraftKings","2026-12-04 00:51:49",NA,NA
