@@ -5846,7 +5846,8 @@ INJ_ROS_SEASON <- c("RES", "PUP", "NFI", "CUT", "RET")
 # doubt on Sunday. So they are listed separately and each is kept short.
 INJ_SHOW_SEASON <- 3L
 INJ_SHOW_WEEK   <- 4L
-inj_block <- function(x, home, away, nickf = identity, hbadge = NULL, abadge = NULL) {
+inj_block <- function(x, home, away, nickf = identity, hbadge = NULL, abadge = NULL,
+                      week_now = NULL) {
   if (is.null(x) || !nrow(x)) return(NULL)
   one <- function(tm, bdg) {
     z <- x[x$team == tm, , drop = FALSE]
@@ -5893,8 +5894,14 @@ inj_block <- function(x, home, away, nickf = identity, hbadge = NULL, abadge = N
         div(class = "injgrp", sprintf("Out for the season%s",
             if (nsea > nrow(sea)) sprintf(" — %d more", nsea - nrow(sea)) else "")),
         lapply(seq_len(nrow(sea)), function(i) line(sea, i))),
+      # Say which week, when it is not this one. The report for an upcoming week is filed
+      # mid-week, so a Friday page for week 14 reads week 13 for any side whose week-14
+      # report has not appeared -- and last week's practice notes presented as this week's
+      # would be the panel quietly lying about how current it is.
       if (nrow(wkz)) tagList(
-        div(class = "injgrp", "This week"),
+        div(class = "injgrp", if (!is.null(wkz$wk) && is.finite(wkz$wk[1]) &&
+                                  !is.null(week_now) && wkz$wk[1] != week_now)
+              sprintf("Week %d report — latest filed", wkz$wk[1]) else "This week"),
         lapply(seq_len(nrow(wkz)), function(i) line(wkz, i))),
       if (!nrow(sea) && !nrow(wkz)) tags$em("nothing reported"))
   }
@@ -5913,27 +5920,40 @@ inj_block <- function(x, home, away, nickf = identity, hbadge = NULL, abadge = N
         "then a man's own share of his side's carries and targets."))
 }
 
+# The latest week EACH SIDE actually has rows for, not the latest week anyone has.
+#
+# Both feeds arrive team by team. At week 13 the roster carried 28 of 32 sides and the
+# injury report 27 -- Baltimore, Indianapolis, Las Vegas and the Jets stopped at week 12.
+# Taking the newest week across the league and then filtering to this game's two sides
+# returned nothing for any of those four, so the Ravens' panel read "nothing reported"
+# while eleven of their men sat on reserve at week 12. Four of thirty columns on the first
+# live build were blank for this reason and none of them was empty in fact.
+inj_latest_per_team <- function(df, season_, week_, teams) {
+  if (is.null(df) || !NROW(df)) return(NULL)
+  z <- df[df$season == season_ & df$week <= week_ & df$team %in% teams, , drop = FALSE]
+  if (!nrow(z)) return(NULL)
+  mx <- tapply(z$week, z$team, max)
+  z[z$week == unname(mx[as.character(z$team)]), , drop = FALSE]
+}
+
 nfl_injuries_for <- function(d, season_, week_, teams) {
   if (is.null(teams) || !length(teams)) return(NULL)
   out <- list()
-  # the roster week to read: the most recent one at or before this game's week
   ros <- d$ros
   if (!is.null(ros) && nrow(ros)) {
-    rw <- ros$week[ros$season == season_ & ros$week <= week_]
-    if (length(rw)) {
-      z <- ros[ros$season == season_ & ros$week == max(rw) & ros$team %in% teams &
-               ros$status %in% INJ_ROS_SEASON, , drop = FALSE]
+    z <- inj_latest_per_team(ros, season_, week_, teams)
+    if (!is.null(z)) {
+      z <- z[z$status %in% INJ_ROS_SEASON, , drop = FALSE]
       if (nrow(z)) out[[length(out) + 1L]] <- data.frame(
         team = z$team, pid = z$gsis_id, pname = z$full_name, pos = z$position,
-        status = z$status, why = NA_character_, prac = NA_character_,
+        status = z$status, why = NA_character_, prac = NA_character_, wk = z$week,
         sev = unname(INJ_SEV[z$status]), stringsAsFactors = FALSE)
     }
   }
   inj <- d$inj
   if (!is.null(inj) && NROW(inj) && "full_name" %in% names(inj)) {
-    iw <- inj$week[inj$season == season_ & inj$week <= week_]
-    if (length(iw)) {
-      z <- inj[inj$season == season_ & inj$week == max(iw) & inj$team %in% teams, , drop = FALSE]
+    z <- inj_latest_per_team(inj, season_, week_, teams)
+    if (!is.null(z)) {
       if (nrow(z)) {
         sv <- unname(INJ_SEV[z$report_status])
         pv <- unname(INJ_SEV_PRAC[z$practice_status])
@@ -5944,7 +5964,7 @@ nfl_injuries_for <- function(d, season_, week_, teams) {
           pos = z$position[k],
           status = ifelse(is.na(z$report_status[k]) | !nzchar(z$report_status[k]),
                           "—", z$report_status[k]),
-          why = z$report_primary_injury[k], prac = z$practice_status[k],
+          why = z$report_primary_injury[k], prac = z$practice_status[k], wk = z$week[k],
           sev = sv[k], stringsAsFactors = FALSE)
       }
     }
@@ -11966,7 +11986,7 @@ server <- function(input, output, session) {
         div(class = "edge", tags$b("Largest mismatch: "), biggest,
             sprintf(" (%+.3f EPA/play).", gaps[[biggest]])),
       inj_block(nfl_injuries_for(d, se, wk, c(ht, at)), ht, at, nick, badge(d, ht),
-                badge(d, at)),
+                badge(d, at), week_now = wk),
       div(class = "hint",
           "The pick uses the net EPA rating, this season's point differential from ",
           "Week 5 onward, and whether either team is starting a different quarterback ",
