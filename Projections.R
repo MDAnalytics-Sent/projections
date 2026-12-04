@@ -4694,9 +4694,14 @@ download_rosters <- function() {
   r <- try(nflreadr::load_rosters_weekly(PLR_SEASONS), silent = TRUE)
   if (inherits(r, "try-error") || is.null(r) || nrow(r) == 0) return(NULL)
   r <- as.data.frame(r)
+  # full_name too, because a man on season-ending reserve is NOT on the weekly injury
+  # report -- he drops off it entirely -- and the roster is the only place he appears.
+  # Deshaun Watson is the case in point: status RES at Cleveland all season, and his last
+  # line on the injury report is week 9.
   need <- c("season", "week", "team", "position", "gsis_id", "status")
   if (!all(need %in% names(r))) return(NULL)
-  r <- r[!is.na(r$gsis_id) & r$gsis_id != "", need]
+  if (!"full_name" %in% names(r)) r$full_name <- NA_character_
+  r <- r[!is.na(r$gsis_id) & r$gsis_id != "", c(need, "full_name")]
   r$team <- fix_team(r$team)
   r
 }
@@ -4711,8 +4716,22 @@ download_injuries <- function() {
     kt <- is.na(r$season_type) | r$season_type == "REG"
     r <- r[kt, , drop = FALSE]
   }
+  # Keep the name, the position and what is actually hurt.
+  #
+  # This kept gsis_id, report_status and practice_status and dropped the rest, and dropping
+  # the name had a cost nobody had noticed: qb_change_flags guards its weekly-report source
+  # with all(c("season","week","team","full_name","report_status") %in% names(inj)), so with
+  # full_name gone the guard fails and the whole block is skipped. The build log has been
+  # saying so in plain sight -- "24 side(s) ... 9 from the live ESPN feed, 0 from the weekly
+  # report, 15 from the named starter" -- with 44,069 report rows loaded. Zero from the one
+  # source that knows days ahead. The guard asks for a column the code below it no longer
+  # uses, which is the same shape of fault as a window that goes quiet: correct-looking and
+  # inert.
   if (!"practice_status" %in% names(r)) r$practice_status <- NA_character_
-  r <- r[!is.na(r$gsis_id) & r$gsis_id != "", c(need, "practice_status")]
+  for (cc in c("full_name", "position", "report_primary_injury"))
+    if (!cc %in% names(r)) r[[cc]] <- NA_character_
+  r <- r[!is.na(r$gsis_id) & r$gsis_id != "",
+         c(need, "practice_status", "full_name", "position", "report_primary_injury")]
   r$team <- fix_team(r$team)
   r$report_status   <- trimws(as.character(r$report_status))
   r$practice_status <- trimws(as.character(r$practice_status))
@@ -5770,6 +5789,189 @@ plr_play_p <- function(ros, inj, season_, week_, pid, team, recent) {
     }
   }
   pmin(pmax(p, 0), 1)
+}
+
+# Who is hurt in this game, worst first.
+#
+# Two sources, because neither is enough on its own. The weekly injury report carries the
+# short-term picture -- Out, Doubtful, Questionable, and who practised -- and it is filed
+# days ahead. It does NOT carry a season-ending absence: a man placed on reserve drops off
+# the report completely. Deshaun Watson is the example that prompted this; his status has
+# been RES at Cleveland all season and his last line on the injury report is week 9, so a
+# panel reading only the report would show eleven Browns with practice niggles and not the
+# quarterback who is out for the year. The roster's own status is the only place he appears.
+#
+# Only season-level roster states are read: RES, PUP, NFI, CUT, RET. INA is deliberately
+# excluded -- it is the game-day inactive list, stamped after kickoff, and week 13 carried
+# 12 of them against 282 reserves. A panel that quietly waited for the inactives to post
+# would be empty when it is wanted and full when it is useless.
+#
+# The ordering is a display judgement, not a measurement, and it is written down as such.
+# Severity comes first because a man ruled out matters more than a man who practised in
+# limited fashion. Within that, importance: a quarterback leads, because the one thing
+# here that HAS been measured is that a side without the man who opened its season is
+# worth about four points of margin (+3.95, se 0.45, over 901 of 2,895 prior games), and
+# no other position comes close. Below him, a man's own share of his side's carries and
+# targets this season, which is real usage rather than a guess. Players with no usage data
+# at all -- the whole defence and offensive line, since the player table is built from
+# carries and targets -- sit on a position tier so they are still listed, below the men
+# whose value can be counted.
+INJ_SEV <- c(RES = 1.00, PUP = 0.95, NFI = 0.95, RET = 0.90, CUT = 0.90,
+             Out = 0.85, Doubtful = 0.70, Questionable = 0.40)
+INJ_SEV_PRAC <- c(`Did Not Participate In Practice` = 0.30,
+                  `Limited Participation in Practice` = 0.18,
+                  `Full Participation in Practice` = 0.06)
+INJ_POS_W <- c(QB = 1.00, RB = 0.42, WR = 0.40, TE = 0.30, T = 0.26, G = 0.22, C = 0.22,
+               OL = 0.22, DE = 0.26, DT = 0.22, DL = 0.22, LB = 0.24, CB = 0.26,
+               S = 0.22, DB = 0.22, K = 0.10, P = 0.06)
+INJ_ROS_SEASON <- c("RES", "PUP", "NFI", "CUT", "RET")
+
+# The panel. Two columns, one a side, worst first, and it says what it is reading --
+# a reader who sees eleven names with practice niggles and no quarterback should be able
+# to tell whether the quarterback is fit or the panel is blind.
+# Two groups a side, not one ranked list.
+#
+# Ranked together, severity puts every season-ending absence above every current question,
+# and Cleveland came back as eight men on reserve with Jerry Jeudy -- limited in practice
+# this week, a quarter of the targets -- nowhere in sight. Both things are worth knowing
+# and they answer different questions: who this side is missing all year, and who is a
+# doubt on Sunday. So they are listed separately and each is kept short.
+INJ_SHOW_SEASON <- 3L
+INJ_SHOW_WEEK   <- 4L
+inj_block <- function(x, home, away, nickf = identity, hbadge = NULL, abadge = NULL) {
+  if (is.null(x) || !nrow(x)) return(NULL)
+  one <- function(tm, bdg) {
+    z <- x[x$team == tm, , drop = FALSE]
+    if (!nrow(z)) return(tags$td(class = "injcol", tags$em("nothing reported")))
+    sea <- utils::head(z[z$status %in% INJ_ROS_SEASON, , drop = FALSE], INJ_SHOW_SEASON)
+    wkz <- utils::head(z[!(z$status %in% INJ_ROS_SEASON), , drop = FALSE], INJ_SHOW_WEEK)
+    nsea <- sum(z$status %in% INJ_ROS_SEASON)
+    line <- function(z, i) {
+      sev <- z$sev[i]
+      col <- if (sev >= 0.85) "#b91c1c" else if (sev >= 0.40) "#b45309" else "#6b7280"
+      # Most men on a mid-week report carry no game designation at all -- that comes on
+      # the final report -- so the practice line IS the status for them. Printing an
+      # em-dash and parenthesising the practice note gave "Brock Purdy QB - (Limited)".
+      pr <- z$prac[i]
+      plbl <- if (is.na(pr) || !nzchar(pr)) NA_character_ else
+              if (grepl("Did Not", pr, ignore.case = TRUE)) "did not practise" else
+              if (grepl("Limited", pr, ignore.case = TRUE)) "limited in practice" else
+              if (grepl("Full", pr, ignore.case = TRUE)) "practised fully" else tolower(pr)
+      lbl <- if (z$status[i] %in% INJ_ROS_SEASON) "out for the season" else
+             if (!is.na(z$status[i]) && nzchar(z$status[i]) && z$status[i] != "—")
+               z$status[i] else plbl %||% "listed"
+      det <- c(if (!is.na(z$why[i]) && nzchar(z$why[i])) tolower(z$why[i]),
+               # only when the designation came from the report, so it is not said twice
+               if (!identical(lbl, plbl) && !is.na(plbl) &&
+                   !(z$status[i] %in% INJ_ROS_SEASON)) plbl,
+               # Never for a quarterback. The player table counts carries and targets, so
+               # a quarterback's share is his scrambles: "Deshaun Watson QB, out for the
+               # season (10% of the touches)" is a true number that badly misdescribes
+               # him, and a number that misleads is worse than no number.
+               if (z$pos[i] %in% c("RB", "WR", "TE", "FB") &&
+                   is.finite(z$use[i]) && z$use[i] >= 0.02)
+                 sprintf("%.0f%% of the touches", 100 * z$use[i]))
+      div(class = "injrow",
+          tags$span(class = "injdot", style = sprintf("background:%s", col)),
+          tags$b(z$pname[i]),
+          tags$span(class = "injpos", sprintf(" %s", z$pos[i])),
+          tags$span(class = "injsta", style = sprintf("color:%s", col),
+                    sprintf(" · %s", lbl)),
+          if (length(det))
+            tags$span(class = "injwhy", sprintf(" (%s)", paste(det, collapse = ", "))))
+    }
+    tags$td(class = "injcol",
+      if (nrow(sea)) tagList(
+        div(class = "injgrp", sprintf("Out for the season%s",
+            if (nsea > nrow(sea)) sprintf(" — %d more", nsea - nrow(sea)) else "")),
+        lapply(seq_len(nrow(sea)), function(i) line(sea, i))),
+      if (nrow(wkz)) tagList(
+        div(class = "injgrp", "This week"),
+        lapply(seq_len(nrow(wkz)), function(i) line(wkz, i))),
+      if (!nrow(sea) && !nrow(wkz)) tags$em("nothing reported"))
+  }
+  tagList(
+    div(class = "sec-hdr", "Who is hurt"),
+    tags$table(class = "injtbl",
+      tags$tr(tags$th(HTML(paste0(abadge %||% "", nickf(away)))),
+              tags$th(HTML(paste0(hbadge %||% "", nickf(home))))),
+      tags$tr(one(away, abadge), one(home, hbadge))),
+    div(class = "hint",
+        "From the weekly injury report and the roster's own status, worst first. A man ",
+        "placed on season-ending reserve leaves the injury report altogether, so the ",
+        "roster is read as well — without it a side can show six practice niggles and ",
+        "not the quarterback who is out for the year. Game-day inactives are not used: ",
+        "they are posted after kickoff. Order is severity first, then the quarterback, ",
+        "then a man's own share of his side's carries and targets."))
+}
+
+nfl_injuries_for <- function(d, season_, week_, teams) {
+  if (is.null(teams) || !length(teams)) return(NULL)
+  out <- list()
+  # the roster week to read: the most recent one at or before this game's week
+  ros <- d$ros
+  if (!is.null(ros) && nrow(ros)) {
+    rw <- ros$week[ros$season == season_ & ros$week <= week_]
+    if (length(rw)) {
+      z <- ros[ros$season == season_ & ros$week == max(rw) & ros$team %in% teams &
+               ros$status %in% INJ_ROS_SEASON, , drop = FALSE]
+      if (nrow(z)) out[[length(out) + 1L]] <- data.frame(
+        team = z$team, pid = z$gsis_id, pname = z$full_name, pos = z$position,
+        status = z$status, why = NA_character_, prac = NA_character_,
+        sev = unname(INJ_SEV[z$status]), stringsAsFactors = FALSE)
+    }
+  }
+  inj <- d$inj
+  if (!is.null(inj) && NROW(inj) && "full_name" %in% names(inj)) {
+    iw <- inj$week[inj$season == season_ & inj$week <= week_]
+    if (length(iw)) {
+      z <- inj[inj$season == season_ & inj$week == max(iw) & inj$team %in% teams, , drop = FALSE]
+      if (nrow(z)) {
+        sv <- unname(INJ_SEV[z$report_status])
+        pv <- unname(INJ_SEV_PRAC[z$practice_status])
+        sv[is.na(sv)] <- pv[is.na(sv)]
+        k <- !is.na(sv) & sv > 0
+        if (any(k)) out[[length(out) + 1L]] <- data.frame(
+          team = z$team[k], pid = z$gsis_id[k], pname = z$full_name[k],
+          pos = z$position[k],
+          status = ifelse(is.na(z$report_status[k]) | !nzchar(z$report_status[k]),
+                          "—", z$report_status[k]),
+          why = z$report_primary_injury[k], prac = z$practice_status[k],
+          sev = sv[k], stringsAsFactors = FALSE)
+      }
+    }
+  }
+  if (!length(out)) return(NULL)
+  x <- do.call(rbind, out)
+  # a man on reserve who also has a report line is one man: keep his worse entry
+  x <- x[order(-x$sev), ]
+  x <- x[!duplicated(paste(x$team, x$pid)), , drop = FALSE]
+  if (is.null(x$pname)) return(NULL)
+  x$pname[is.na(x$pname) | !nzchar(x$pname)] <- "(unnamed)"
+  if (is.null(x$pos) || all(is.na(x$pos)))
+    x$pos <- unname((d$pos %||% character(0))[as.character(x$pid)])
+  miss <- is.na(x$pos) | !nzchar(x$pos)
+  if (any(miss)) x$pos[miss] <- unname((d$pos %||% character(0))[as.character(x$pid[miss])])
+  x$pos[is.na(x$pos) | !nzchar(x$pos)] <- "?"
+  # usage: this man's share of his side's carries and targets this season
+  x$use <- NA_real_
+  p <- d$plr
+  if (!is.null(p) && nrow(p)) {
+    q <- p[p$season == season_ & p$week < week_ & p$posteam %in% teams, , drop = FALSE]
+    if (nrow(q)) {
+      q$touch <- (q$tgt %||% 0) + (q$car %||% 0)
+      tot <- tapply(q$touch, q$posteam, sum, na.rm = TRUE)
+      own <- tapply(q$touch, paste(q$posteam, q$pid), sum, na.rm = TRUE)
+      sh <- unname(own[paste(x$team, x$pid)]) / unname(tot[x$team])
+      x$use <- ifelse(is.finite(sh), sh, NA_real_)
+    }
+  }
+  pw <- unname(INJ_POS_W[x$pos]); pw[is.na(pw)] <- 0.15
+  # a counted share beats a position guess, but the position still sets the ceiling
+  imp <- ifelse(is.na(x$use), pw, pmax(pw, pmin(1, x$use * 2.2)))
+  imp[x$pos == "QB"] <- 1
+  x$score <- x$sev * imp
+  x[order(-x$score), , drop = FALSE]
 }
 
 plr_avail <- function(ros, inj, season_, week_, pid, team) {
@@ -10342,6 +10544,21 @@ PROJ_CSS_EXTRA <- "      .shell{display:flex;min-height:calc(100vh - 92px)}
       .sec-hdr{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#64748b;
         margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid #1e293b}
 
+      .injtbl{width:100%;border-collapse:collapse;margin:6px 0 2px;table-layout:fixed}
+      .injtbl th{font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:1px;text-transform:uppercase;
+        color:#94a3b8;text-align:left;padding:6px 10px 8px;border-bottom:1px solid #1e293b;width:50%}
+      .injcol{vertical-align:top;padding:8px 10px 2px;width:50%}
+      .injrow{font-size:13.5px;line-height:1.5;padding:3px 0;color:#cbd5e1}
+      .injdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+      .injpos{color:#64748b;font-size:12px;letter-spacing:.5px}
+      .injgrp{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;
+        text-transform:uppercase;color:#475569;margin:10px 0 3px}
+      .injcol>.injgrp:first-child{margin-top:0}
+      .injsta{font-weight:600}
+      .injwhy{color:#64748b;font-size:12.5px}
+      @media (max-width:640px){.injtbl,.injtbl tbody,.injtbl tr,.injtbl th,.injcol{display:block;width:100%}
+        .injtbl th{border-bottom:none;padding-top:14px}}
+
       .bdg{display:inline-block;width:23px;height:23px;border-radius:50%;vertical-align:middle;margin-right:8px;overflow:hidden}
       .bdg img{width:23px;height:23px;display:block}
       .tm{vertical-align:middle;color:#e2e8f0}
@@ -11740,6 +11957,8 @@ server <- function(input, output, session) {
       if (!is.null(biggest))
         div(class = "edge", tags$b("Largest mismatch: "), biggest,
             sprintf(" (%+.3f EPA/play).", gaps[[biggest]])),
+      inj_block(nfl_injuries_for(d, se, wk, c(ht, at)), ht, at, nick, badge(d, ht),
+                badge(d, at)),
       div(class = "hint",
           "The pick uses the net EPA rating, this season's point differential from ",
           "Week 5 onward, and whether either team is starting a different quarterback ",
