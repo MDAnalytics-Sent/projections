@@ -1417,7 +1417,7 @@
 "NBA","401937098","2026-12-06 23:00:00","Orlando Magic @ Cleveland Cavaliers","Cleveland Cavaliers","home",0.6059,0.51,1.885,0.142,"DraftKings","2026-12-06 22:31:30","L",-1
 "NBA","401937099","2026-12-06 23:00:00","Washington Wizards @ New York Knicks","New York Knicks","home",0.793,0.7616,1.262,5e-04,"DraftKings","2026-12-06 22:31:30","L",-1
 "NBA","401937100","2026-12-07 00:00:00","LA Clippers @ Minnesota Timberwolves","Minnesota Timberwolves","home",0.8431,0.6861,1.4,0.1803,"DraftKings","2026-12-06 23:31:27",NA,NA
-"NBA","401937101","2026-12-07 00:00:00","Los Angeles Lakers @ Oklahoma City Thunder","Oklahoma City Thunder","home",0.5099,0.5264,1.826,-0.0688,"DraftKings","2026-12-06 23:31:27",NA,NA
+"NBA","401937101","2026-12-07 00:00:00","Los Angeles Lakers @ Oklahoma City Thunder","Oklahoma City Thunder","home",0.5099,0.5264,1.826,-0.0688,"DraftKings","2026-12-06 23:31:27","L",-1
 "NHL","401892873","2026-12-07 00:00:00","Ottawa @ Montréal","Montréal","home",0.5364,0.5261,1.82,-0.0239,"DraftKings","2026-12-06 23:31:27",NA,NA
 "NHL","401892874","2026-12-07 00:00:00","Edmonton @ Chicago","Edmonton","away",0.564,0.6575,1.459,-0.1773,"DraftKings","2026-12-06 23:31:27",NA,NA
 "NHL","401892876","2026-12-07 01:00:00","Buffalo @ Seattle","Seattle","home",0.5012,0.4004,2.4,0.203,"DraftKings","2026-12-07 00:31:49",NA,NA
