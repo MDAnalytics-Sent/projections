@@ -1460,7 +1460,7 @@
 "NHL","401892897","2026-12-11 00:00:00","Boston @ Tampa Bay","Tampa Bay","home",0.5841,0.5996,1.602,-0.064,"DraftKings","2026-12-10 23:59:27","L",-1
 "NHL","401892900","2026-12-11 00:00:00","Minnesota @ Columbus","Minnesota","away",0.5136,0.5514,1.741,-0.106,"DraftKings","2026-12-10 23:59:27","L",-1
 "NHL","401892894","2026-12-11 00:00:00","Edmonton @ Buffalo","Buffalo","home",0.5194,0.4486,2.14,0.1116,"DraftKings","2026-12-10 23:59:27","L",-1
-"NBA","401937110","2026-12-11 00:30:00","New Orleans Pelicans @ Brooklyn Nets","Brooklyn Nets","home",0.5638,0.4758,2.02,0.1389,"DraftKings","2026-12-11 00:29:29",NA,NA
+"NBA","401937110","2026-12-11 00:30:00","New Orleans Pelicans @ Brooklyn Nets","Brooklyn Nets","home",0.5638,0.4758,2.02,0.1389,"DraftKings","2026-12-11 00:29:29","W",1.02
 "NBA","401937111","2026-12-11 00:30:00","Cleveland Cavaliers @ Miami Heat","Miami Heat","home",0.6014,0.5514,1.741,0.0469,"DraftKings","2026-12-11 00:29:29","W",0.741
 "NBA","401937112","2026-12-11 01:00:00","Toronto Raptors @ Milwaukee Bucks","Toronto Raptors","away",0.6682,0.7108,1.351,-0.0974,"DraftKings","2026-12-11 00:32:49",NA,NA
 "NBA","401938765","2026-12-11 01:00:00","Portland Trail Blazers @ Dallas Mavericks","Portland Trail Blazers","away",0.5878,0.4663,2.06,0.2108,"DraftKings","2026-12-11 00:32:49",NA,NA
