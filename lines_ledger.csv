@@ -1489,9 +1489,9 @@
 "NHL","401892916","2026-12-13 00:00:00","Florida @ Detroit","Florida","away",0.5497,0.6309,1.521,-0.1639,"DraftKings","2026-12-12 23:35:44","W",0.521
 "NHL","401892913","2026-12-13 00:00:00","Anaheim @ Buffalo","Buffalo","home",0.5283,0.5427,1.769,-0.0654,"DraftKings","2026-12-12 23:35:44","W",0.769
 "NHL","401892917","2026-12-13 00:00:00","Utah @ Chicago","Utah","away",0.5921,0.6575,1.459,-0.1363,"DraftKings","2026-12-12 23:35:44","W",0.459
-"NHL","401892914","2026-12-13 00:00:00","Vegas @ Toronto","Vegas","away",0.5248,0.5635,1.704,-0.1056,"DraftKings","2026-12-12 23:35:44",NA,NA
-"NBA","401910092","2026-12-13 00:30:00","Orlando Magic @ Philadelphia 76ers","Philadelphia 76ers","home",0.62,0.5325,1.8,0.116,"DraftKings","2026-12-13 00:05:57",NA,NA
-"NBA","401910093","2026-12-13 01:00:00","Golden State Warriors @ Cleveland Cavaliers","Golden State Warriors","away",0.5241,0.4365,2.2,0.1529,"DraftKings","2026-12-13 00:36:13",NA,NA
+"NHL","401892914","2026-12-13 00:00:00","Vegas @ Toronto","Vegas","away",0.5248,0.5635,1.704,-0.1056,"DraftKings","2026-12-12 23:35:44","L",-1
+"NBA","401910092","2026-12-13 00:30:00","Orlando Magic @ Philadelphia 76ers","Philadelphia 76ers","home",0.62,0.5325,1.8,0.116,"DraftKings","2026-12-13 00:05:57","L",-1
+"NBA","401910093","2026-12-13 01:00:00","Golden State Warriors @ Cleveland Cavaliers","Golden State Warriors","away",0.5241,0.4365,2.2,0.1529,"DraftKings","2026-12-13 00:36:13","W",1.2
 "NHL","401892918","2026-12-13 01:00:00","St. Louis @ Dallas","Dallas","home",0.5909,0.6309,1.521,-0.1014,"DraftKings","2026-12-13 00:36:13",NA,NA
 "NBA","401910094","2026-12-13 01:30:00","New York Knicks @ Miami Heat","Miami Heat","home",0.5566,0.5325,1.8,0.002,"DraftKings","2026-12-13 01:06:07",NA,NA
 "NBA","401910095","2026-12-13 02:00:00","Minnesota Timberwolves @ Phoenix Suns","Minnesota Timberwolves","away",0.6861,0.5154,1.862,0.2776,"DraftKings","2026-12-13 01:35:56",NA,NA
