@@ -1484,11 +1484,11 @@
 "NHL","401892912","2026-12-12 20:30:00","Winnipeg @ Minnesota","Minnesota","home",0.599,0.6164,1.556,-0.0682,"DraftKings","2026-12-12 20:02:56","W",0.556
 "NHL","401892911","2026-12-12 20:30:00","Pittsburgh @ Tampa Bay","Tampa Bay","home",0.5966,0.5721,1.676,-2e-04,"DraftKings","2026-12-12 20:02:56","L",-1
 "NBA","401910090","2026-12-12 22:00:00","Milwaukee Bucks @ Memphis Grizzlies","Memphis Grizzlies","home",0.8617,0.7348,1.307,0.1261,"DraftKings","2026-12-12 21:32:53","W",0.307
-"NBA","401910091","2026-12-13 00:00:00","Charlotte Hornets @ Washington Wizards","Washington Wizards","home",0.5876,0.4736,2.03,0.1928,"DraftKings","2026-12-12 23:35:44",NA,NA
+"NBA","401910091","2026-12-13 00:00:00","Charlotte Hornets @ Washington Wizards","Washington Wizards","home",0.5876,0.4736,2.03,0.1928,"DraftKings","2026-12-12 23:35:44","L",-1
 "NHL","401892915","2026-12-13 00:00:00","Edmonton @ Ottawa","Ottawa","home",0.5569,0.5635,1.704,-0.0509,"DraftKings","2026-12-12 23:35:44",NA,NA
 "NHL","401892916","2026-12-13 00:00:00","Florida @ Detroit","Florida","away",0.5497,0.6309,1.521,-0.1639,"DraftKings","2026-12-12 23:35:44",NA,NA
-"NHL","401892913","2026-12-13 00:00:00","Anaheim @ Buffalo","Buffalo","home",0.5283,0.5427,1.769,-0.0654,"DraftKings","2026-12-12 23:35:44",NA,NA
-"NHL","401892917","2026-12-13 00:00:00","Utah @ Chicago","Utah","away",0.5921,0.6575,1.459,-0.1363,"DraftKings","2026-12-12 23:35:44",NA,NA
+"NHL","401892913","2026-12-13 00:00:00","Anaheim @ Buffalo","Buffalo","home",0.5283,0.5427,1.769,-0.0654,"DraftKings","2026-12-12 23:35:44","W",0.769
+"NHL","401892917","2026-12-13 00:00:00","Utah @ Chicago","Utah","away",0.5921,0.6575,1.459,-0.1363,"DraftKings","2026-12-12 23:35:44","W",0.459
 "NHL","401892914","2026-12-13 00:00:00","Vegas @ Toronto","Vegas","away",0.5248,0.5635,1.704,-0.1056,"DraftKings","2026-12-12 23:35:44",NA,NA
 "NBA","401910092","2026-12-13 00:30:00","Orlando Magic @ Philadelphia 76ers","Philadelphia 76ers","home",0.62,0.5325,1.8,0.116,"DraftKings","2026-12-13 00:05:57",NA,NA
 "NBA","401910093","2026-12-13 01:00:00","Golden State Warriors @ Cleveland Cavaliers","Golden State Warriors","away",0.5241,0.4365,2.2,0.1529,"DraftKings","2026-12-13 00:36:13",NA,NA
@@ -1497,6 +1497,6 @@
 "NBA","401910095","2026-12-13 02:00:00","Minnesota Timberwolves @ Phoenix Suns","Minnesota Timberwolves","away",0.6861,0.5154,1.862,0.2776,"DraftKings","2026-12-13 01:35:56",NA,NA
 "NHL","401892919","2026-12-13 02:00:00","Washington @ Colorado","Colorado","home",0.5832,0.5635,1.704,-0.0061,"DraftKings","2026-12-13 01:35:56",NA,NA
 "NBA","401910096","2026-12-13 02:30:00","Denver Nuggets @ Utah Jazz","Denver Nuggets","away",0.5128,0.6571,1.461,-0.2509,"DraftKings","2026-12-13 02:05:58",NA,NA
-"NBA","401910097","2026-12-13 03:00:00","Atlanta Hawks @ Portland Trail Blazers","Portland Trail Blazers","home",0.5822,0.5176,1.855,0.0798,"DraftKings","2026-12-13 02:05:58",NA,NA
-"NHL","401892920","2026-12-13 03:00:00","Vancouver @ Los Angeles","Los Angeles","home",0.6053,0.6908,1.388,-0.1601,"DraftKings","2026-12-13 02:05:58",NA,NA
-"NHL","401892921","2026-12-13 03:00:00","Nashville @ Seattle","Nashville","away",0.5291,0.6164,1.556,-0.177,"DraftKings","2026-12-13 02:05:58",NA,NA
+"NBA","401910097","2026-12-13 03:00:00","Atlanta Hawks @ Portland Trail Blazers","Portland Trail Blazers","home",0.5822,0.5176,1.855,0.0798,"DraftKings","2026-12-13 02:36:18",NA,NA
+"NHL","401892920","2026-12-13 03:00:00","Vancouver @ Los Angeles","Los Angeles","home",0.6053,0.6908,1.388,-0.1601,"DraftKings","2026-12-13 02:36:18",NA,NA
+"NHL","401892921","2026-12-13 03:00:00","Nashville @ Seattle","Nashville","away",0.5291,0.6164,1.556,-0.177,"DraftKings","2026-12-13 02:36:18",NA,NA
