@@ -1558,9 +1558,9 @@
 "NBA","401910119","2026-12-17 00:00:00","Phoenix Suns @ Detroit Pistons","Detroit Pistons","home",0.7134,0.6365,1.508,0.0755,"DraftKings","2026-12-16 23:39:55","L",-1
 "NBA","401910120","2026-12-17 00:00:00","Golden State Warriors @ Indiana Pacers","Indiana Pacers","home",0.5327,0.6851,1.402,-0.2534,"DraftKings","2026-12-16 23:39:55","W",0.402
 "NBA","401910121","2026-12-17 00:00:00","Cleveland Cavaliers @ Orlando Magic","Orlando Magic","home",0.6861,0.5534,1.735,0.1906,"DraftKings","2026-12-16 23:39:55","L",-1
-"NBA","401910122","2026-12-17 00:30:00","Dallas Mavericks @ Brooklyn Nets","Dallas Mavericks","away",0.6247,0.6296,1.524,-0.0482,"DraftKings","2026-12-17 00:10:03",NA,NA
-"NBA","401910123","2026-12-17 00:30:00","San Antonio Spurs @ Toronto Raptors","San Antonio Spurs","away",0.6231,0.5635,1.704,0.0619,"DraftKings","2026-12-17 00:10:03",NA,NA
-"NHL","401892942","2026-12-17 00:30:00","New York @ Philadelphia","Philadelphia","home",0.576,0.583,1.645,-0.0524,"DraftKings","2026-12-17 00:10:03",NA,NA
+"NBA","401910122","2026-12-17 00:30:00","Dallas Mavericks @ Brooklyn Nets","Dallas Mavericks","away",0.6247,0.6296,1.524,-0.0482,"DraftKings","2026-12-17 00:10:03","W",0.524
+"NBA","401910123","2026-12-17 00:30:00","San Antonio Spurs @ Toronto Raptors","San Antonio Spurs","away",0.6231,0.5635,1.704,0.0619,"DraftKings","2026-12-17 00:10:03","W",0.704
+"NHL","401892942","2026-12-17 00:30:00","New York @ Philadelphia","Philadelphia","home",0.576,0.583,1.645,-0.0524,"DraftKings","2026-12-17 00:10:03","W",0.645
 "NBA","401910124","2026-12-17 01:00:00","Utah Jazz @ Chicago Bulls","Chicago Bulls","home",0.5242,0.5,1.917,0.005,"DraftKings","2026-12-17 00:39:41",NA,NA
 "NBA","401910125","2026-12-17 01:00:00","Miami Heat @ Memphis Grizzlies","Memphis Grizzlies","home",0.6619,0.4634,2.07,0.3701,"DraftKings","2026-12-17 00:39:41",NA,NA
 "NBA","401910126","2026-12-17 01:00:00","New York Knicks @ New Orleans Pelicans","New York Knicks","away",0.6528,0.6892,1.394,-0.0902,"DraftKings","2026-12-17 00:39:41",NA,NA
