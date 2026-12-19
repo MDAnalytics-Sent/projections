@@ -1589,10 +1589,10 @@
 "NHL","401892957","2026-12-19 00:00:00","Seattle @ Pittsburgh","Pittsburgh","home",0.5966,0.6309,1.521,-0.0927,"DraftKings","2026-12-18 23:39:09","W",0.521
 "NHL","401892956","2026-12-19 00:00:00","Detroit @ Philadelphia","Philadelphia","home",0.5477,0.583,1.645,-0.0989,"DraftKings","2026-12-18 23:39:09","W",0.645
 "NHL","401892955","2026-12-19 00:00:00","Nashville @ New York","New York","home",0.5333,0.4573,2.1,0.1198,"DraftKings","2026-12-18 23:39:09","L",-1
-"NBA","401910136","2026-12-19 00:30:00","Utah Jazz @ Boston Celtics","Boston Celtics","home",0.8529,0.8207,1.171,-0.0013,"DraftKings","2026-12-19 00:25:30",NA,NA
-"NBA","401910137","2026-12-19 00:30:00","Orlando Magic @ Brooklyn Nets","Orlando Magic","away",0.5672,0.583,1.645,-0.0669,"DraftKings","2026-12-19 00:25:30",NA,NA
-"NBA","401910138","2026-12-19 00:30:00","Cleveland Cavaliers @ Detroit Pistons","Detroit Pistons","home",0.7109,0.5033,1.909,0.3572,"DraftKings","2026-12-19 00:25:30",NA,NA
-"NHL","401892954","2026-12-19 00:30:00","Montréal @ Buffalo","Buffalo","home",0.5103,0.4739,2.02,0.0307,"DraftKings","2026-12-19 00:25:30",NA,NA
+"NBA","401910136","2026-12-19 00:30:00","Utah Jazz @ Boston Celtics","Boston Celtics","home",0.8529,0.8207,1.171,-0.0013,"DraftKings","2026-12-19 00:25:30","W",0.171
+"NBA","401910137","2026-12-19 00:30:00","Orlando Magic @ Brooklyn Nets","Orlando Magic","away",0.5672,0.583,1.645,-0.0669,"DraftKings","2026-12-19 00:25:30","W",0.645
+"NBA","401910138","2026-12-19 00:30:00","Cleveland Cavaliers @ Detroit Pistons","Detroit Pistons","home",0.7109,0.5033,1.909,0.3572,"DraftKings","2026-12-19 00:25:30","W",0.909
+"NHL","401892954","2026-12-19 00:30:00","Montréal @ Buffalo","Buffalo","home",0.5103,0.4739,2.02,0.0307,"DraftKings","2026-12-19 00:25:30","W",1.02
 "NBA","401910134","2026-12-19 01:00:00","LA Clippers @ Miami Heat","Miami Heat","home",0.729,0.7616,1.262,-0.0802,"DraftKings","2026-12-19 00:55:41",NA,NA
 "NBA","401910140","2026-12-19 01:00:00","Houston Rockets @ Memphis Grizzlies","Memphis Grizzlies","home",0.51,0.3466,2.77,0.4128,"DraftKings","2026-12-19 00:55:41",NA,NA
 "NBA","401910141","2026-12-19 01:00:00","Phoenix Suns @ Milwaukee Bucks","Phoenix Suns","away",0.6408,0.7008,1.37,-0.1219,"DraftKings","2026-12-19 00:55:41",NA,NA
