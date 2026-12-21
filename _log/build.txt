@@ -1,4 +1,4 @@
-2026-12-20 22:33:05 building the page from /home/runner/work/projections/projections/Projections.R
+2026-12-20 23:03:06 building the page from /home/runner/work/projections/projections/Projections.R
 
 Projections is running.
 Warming the cache in the background.
@@ -12,7 +12,7 @@ NHL rating | fitted on 75% shots, 25% goals; shots joined for 9022 of 16502 team
 NHL goalie | 18042 appearance(s), 9022 start(s), 171 goalie(s), 4 season(s) 2023-2026
 NHL goalie | starter edge on 4480 of 14856 game(s) (30%); sd 0.185, range -0.74 to +0.71 goals
 NHL        | 584 final game(s) this season, 584 with box scores, 0 missing
-NHL        | latest final: 2026-12-20 (game 2026020584) | today 2026-12-20 has 9 game(s), 9 final | feed 12 hit / 9 fetched
+NHL        | latest final: 2026-12-20 (game 2026020584) | today 2026-12-21 has 5 game(s), 0 final | feed 12 hit / 9 fetched
 NHL goalie | 1336 appearance(s) across 334 game(s); 668 identifiable starter(s), 87 distinct goalie(s)
 NHL goalie | fields present -- toi 100%, shots 100%, saves 100%, goals against 100%
 NHL goalie | starters league save pct 0.8960 over 17814 shots
@@ -20,19 +20,16 @@ NHL shape  | home ice is worth +0.224 goals and is added to every game; everythi
 NHL skill  | on 7667 prior-season game(s) the model picked the winner 57.7% of the time; picking the home side blind would have gone 54.6% -- the model is +3.1 point(s) of edge over home ice alone
 NHL goalie | measured +0.35 goals of margin per goal of starter edge (se 0.23) on 7667 prior-season game(s) -- NOT used: needs the right sign and two standard errors
 NHL b2b    | measured -0.25 goals of margin on the second night of a back-to-back (se 0.06) on 7667 prior-season game(s) -- used
-NHL avail  | goalscorer list gated on the injury feed (112 row(s), 65 team(s) keyed); the GAME projection for these 9 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
+NHL avail  | goalscorer list gated on the injury feed (NO row(s), no team(s) keyed); the GAME projection for these 9 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NBA star   | leading man identified for 30 team(s) from the last 15 game(s); e.g. Dyson Daniels 34 min, Kevin Durant 32 min, Andrew Nembhard 32 min
 NBA star   | window vs season: 11 of 30 team(s) name a different leading man, and for 4 of those the season's best player has played under 5 of the last 15 game(s) -- so the window CANNOT name him and his absence is invisible to the availability check (see the markdown measured below): 1 (window Dyson Daniels, season Jalen Johnson); 13 (window Austin Reaves, season Luka Doncic); 29 (window Cedric Coward, season Cameron Boozer); 8 (window Daniss Jenkins, season Cade Cunningham)
 NBA ingest | 10 of 10 finished game(s) read from the summary feed (100 name(s)); history ends 2026-12-19
 NBA star   | a side missing its leading man measured -3.32 points of margin (se 0.39) on 12000 prior-season game(s) -- used
-NBA roster | 20 of 20 team(s) returned a roster (353 name(s))
-NBA line-up| 10 of 10 game(s) within 8h of tip-off returned a five (100 name(s))
-2026-12-20 22:33:51   today  20.8s
-NHL avail  | goalscorer list gated on the injury feed (112 row(s), 65 team(s) keyed); the GAME projection for these 9 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-NBA roster | 20 of 20 team(s) returned a roster (353 name(s))
-NBA line-up| 10 of 10 game(s) within 8h of tip-off returned a five (100 name(s))
-2026-12-20 22:34:06   nfl    12.1s  3 built, 16 to pick from
-2026-12-20 22:34:13   cfb     3.0s  2 built, 15 to pick from
+2026-12-20 23:03:51   today  21.7s
+NHL avail  | goalscorer list gated on the injury feed (112 row(s), 65 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
+NBA roster | 20 of 20 team(s) returned a roster (352 name(s))
+2026-12-20 23:04:07   nfl    12.9s  3 built, 16 to pick from
+2026-12-20 23:04:14   cfb     3.4s  2 built, 15 to pick from
 
 ── Slate 2026-12-20 ──
 Slate      | 0 games · none graded yet
@@ -57,25 +54,23 @@ Cache      | 639 files (5.9 MB) · 58 served from disk, 1 fetched
 ── Slate 2026-12-23 ──
 Slate      | 0 games · none graded yet
 Cache      | 639 files (5.9 MB) · 58 served from disk, 1 fetched
-2026-12-20 22:34:29   mlb    12.5s  5 built, 1 to pick from
+2026-12-20 23:04:31   mlb    12.7s  5 built, 1 to pick from
 NHL avail  | goalscorer list gated on the injury feed (NO row(s), no team(s) keyed); the GAME projection for these 9 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-NHL avail  | goalscorer list gated on the injury feed (112 row(s), 65 team(s) keyed); the GAME projection for these 9 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (112 row(s), 65 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (112 row(s), 65 team(s) keyed); the GAME projection for these 11 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-2026-12-20 22:34:31   nhl     1.5s  4 built, 17 to pick from
-NBA roster | 20 of 20 team(s) returned a roster (353 name(s))
-NBA line-up| 10 of 10 game(s) within 8h of tip-off returned a five (100 name(s))
+2026-12-20 23:04:32   nhl     1.6s  4 built, 17 to pick from
 NBA roster | 20 of 20 team(s) returned a roster (352 name(s))
 NBA roster | 6 of 6 team(s) returned a roster (108 name(s))
 NBA roster | 30 of 30 team(s) returned a roster (530 name(s))
-2026-12-20 22:34:34   nba     2.9s  5 built, 17 to pick from
-CBB target | 21382 of 21429 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 47 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
-CBB scores | latest final: 2026-12-20 (0 day(s) behind today) | 2594 final game(s) this season | today 2026-12-20 has 37 game(s), 35 final | 35 score(s) came from the live scoreboard, not the season file | 2 listed the other way round (neutral site) and were swapped to match
+2026-12-20 23:04:35   nba     2.9s  5 built, 17 to pick from
+CBB target | 21382 of 21430 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 48 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
+CBB scores | latest final: 2026-12-20 (1 day(s) behind today) | 2595 final game(s) this season | today 2026-12-21 has 65 game(s), 0 final | 36 score(s) came from the live scoreboard, not the season file | 2 listed the other way round (neutral site) and were swapped to match
 CBB avail  | 37 game(s) on this date, 33 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
+CBB avail  | 65 game(s) on this date, 45 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 89 game(s) on this date, 82 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 37 game(s) on this date, 33 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 65 game(s) on this date, 45 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 87 game(s) on this date, 75 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 10 game(s) on this date, 9 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
-2026-12-20 22:34:36   cbb     0.7s  5 built, 18 to pick from
-2026-12-20 22:34:36 built 21408 KB in 90s
+2026-12-20 23:04:37   cbb     0.8s  5 built, 18 to pick from
+2026-12-20 23:04:37 built 21406 KB in 92s
