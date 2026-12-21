@@ -8878,6 +8878,54 @@ NBA_FB_MODEL <- "nba-fb-k170-v3"
 #
 # Film: there is none, and no feed here carries player tracking or positions off the ball.
 # Nothing in this project can see it.
+#
+# ---------------------------------------------------------------------------------
+# THE RULE, after four rounds of this: regress an outcome only where it is genuinely
+# NOT a skill. Measured persistence of the outcome, split-half, same side, same season:
+#
+#   college basketball, three-point %        r = +0.281   REGRESSING IT HELPED (+0.56 pts,
+#                                                          p = 0.018, and it ships)
+#   NHL shooting %, 11 seasons               r = +0.503   regressing it is a wash
+#   NHL save %, 11 seasons                   r = +0.469   "
+#   NBA making a shot from a given spot      r = +0.612   regressing it is much WORSE
+#                                                          (-2.5 pts, p = 1.9e-05)
+#
+# The threshold sits near r = 0.3. Below it the outcome really is a coin and taking it
+# out of the target sharpens the rating. Above it the outcome is a skill, and replacing
+# it with a league rate throws away more than the noise it removes. Every failure in this
+# file is the same mistake: treating a skill as luck because the decision behind it was
+# more repeatable than the result. The decision being MORE repeatable does not make the
+# result noise.
+#
+# NHL, the one that looked certain and was not. Over 11 seasons and 6,752 team-games the
+# split is the most extreme anywhere here:
+#
+#   shot share (territory, the decision)     r = +0.821
+#   goal difference (what the rating uses)   r = +0.587
+#   PDO, shooting % plus save %              r = +0.251
+#
+# and the NHL board is the weakest of the five (55.3% against 51.7% for taking the home
+# side), so this had the largest headroom and the strongest prior of anything attempted.
+# On 11,591 walk-forward games: goal difference 58.77%, shots with the go-in rate
+# regressed 59.03% (p = 0.45, a wash), shot difference alone at the league rate 57.50%
+# (1,362 right against 1,509 wrong, p = 0.0064 -- significantly WORSE).
+#
+# The warning is in how it got there. On three seasons the same test said shooting repeats
+# at +0.301 and conceding at +0.193, which justified heavy regression and returned +1.42
+# points at p = 0.147 -- a positive direction, a huge persistence gap, and a tempting
+# story. Eleven seasons put those at +0.503 and +0.469. The short sample overstated the
+# luck, understated the skill, and pointed the wrong way, and shipping on "overwhelming
+# persistence plus the right direction" would have shipped a wash. Persistence of the
+# DECISION is not evidence about the OUTCOME; only measuring the outcome is.
+#
+# MLB is the one sport where this should work and it is untested here. Plate discipline is
+# a decision taken hundreds of times a game and what follows contact is famously close to
+# a coin -- which is the one shape that has ever paid. The model rates on z_run and
+# D_pyth, runs scored and allowed, with no pitch-level input at all. statsapi.mlb.com is
+# reachable from the build runner but not from a session container, so the persistence of
+# swing decisions against the persistence of balls in play is the measurement to make
+# next, and it is the only one left with a real prior behind it.
+# ---------------------------------------------------------------------------------
 NBA_FB_BASE  <- c(C = 0.1309, F = 0.1009, G = 0.0908, PF = 0.0794,
                   PG = 0.0798, SF = 0.0851, SG = 0.0919)
 NBA_FB_RECENT <- 12L
