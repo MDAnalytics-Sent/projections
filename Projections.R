@@ -8819,6 +8819,65 @@ NBA_FB_POS_MIN <- 200L   # starter-games before a position's own rate beats the 
 # Same reasoning as NHL_GS_MODEL: the ledger's label tracks the model, not the data cache,
 # so shrinkage of 70 and shrinkage of 170 can be told apart when this is next measured.
 NBA_FB_MODEL <- "nba-fb-k170-v3"
+
+# WHO IS SHOOTING -- tested, premise confirmed, and it changes nothing. Written down
+# because the premise is right and the conclusion is counter-intuitive.
+#
+# This model is trained on who MADE the first field goal: one event a game, and that event
+# is a shot attempt crossed with whether the ball dropped. Taking the first shot is the
+# other half and plainly the repeatable half -- it is a role and a designed first look.
+# Measured on 141,009 first-quarter attempts across 3,064 games, odd games against even:
+#
+#   share of his side's first three shots   r = +0.717     6.0 observations a game
+#   how often he got the first basket       r = +0.272     1.0 observation  a game
+#
+# So the board is trained on the noisy half with a sixth of the data. Everything about
+# that says rebuilding on shot order should win.
+#
+# It loses. A sequence model -- his share of his side's early shots, his own make rate
+# shrunk, walked forward over the opening shots until one drops -- returned, on 1,756
+# games with both models ranking the same ten starters:
+#
+#   shipped, his first-basket rate shrunk   best-in-game 14.4%   log loss 0.3235
+#   who is shooting, shot sequence          best-in-game 13.1%   log loss 0.3470
+#
+# and blending the two moves log loss in the fourth decimal at best (0.3230 at nine parts
+# shipped to one). 123 flips right against 146 wrong, p = 0.18.
+#
+# The reason is the ceiling, not the method. The spread between starters is small: the
+# true between-player sd is 2.3 points about a 10% base, measured earlier by removing
+# coin-flip noise from the observed spread. The best of ten draws from that is about
+# 10 + 1.54 x 2.3 = 13.5%, and the shipped model already returns 14.4%. There is no
+# headroom to win. Knowing the role better does not help because role was never the
+# binding constraint -- which of ten near-equal men gets the first basket is mostly
+# chance, and a model that makes BIGGER distinctions between them does worse, which is
+# exactly what the sequence model did.
+#
+# The same evening, the four NFL ideas in the same request, measured on 125,245 plays
+# across 767 games, odd games against even:
+#
+#   early-down success rate                 r = +0.601     better than EPA
+#   EPA per play (what the rating uses)     r = +0.583
+#   third-down success rate                 r = +0.431
+#   negative plays to start drives          r = +0.121     barely a trait
+#   penalty yards in crucial moments        r = -0.006     not a trait at all
+#
+# Penalties taken when the game is live -- win probability between .2 and .8 -- are the
+# cleanest negative in this file. A side's crunch-time penalty yards over half a season
+# tell you nothing whatever about the other half. It is not something a team is, and no
+# weighting of it can help. Drive-start negatives at +0.121 are nearly the same story.
+#
+# Situational success is real and does not pay either, yet. Added to the EPA rating on a
+# nested walk-forward -- weekly designs built from ratings that predate them, weights
+# fitted only on weeks already resolved -- it gave 62.86% of sides against 61.59%, 12
+# flips right against 8 wrong, p = 0.50, and t = +1.32 for early-down success. Adding the
+# other two as well gave 63.49%, p = 0.26. The direction is right and nothing is
+# significant on 315 judged games, which is all three seasons of play-by-play allow. This
+# is the one worth returning to with more seasons; it is also the one where EPA and
+# success rate are known to measure different things, explosiveness against consistency.
+#
+# Film: there is none, and no feed here carries player tracking or positions off the ball.
+# Nothing in this project can see it.
 NBA_FB_BASE  <- c(C = 0.1309, F = 0.1009, G = 0.0908, PF = 0.0794,
                   PG = 0.0798, SF = 0.0851, SG = 0.0919)
 NBA_FB_RECENT <- 12L
