@@ -8925,6 +8925,45 @@ NBA_FB_MODEL <- "nba-fb-k170-v3"
 # reachable from the build runner but not from a session container, so the persistence of
 # swing decisions against the persistence of balls in play is the measurement to make
 # next, and it is the only one left with a real prior behind it.
+#
+# WHY AVAILABILITY PAYS IN SOME PLACES AND NOT OTHERS -- the last piece, and it settles
+# a question this project kept re-opening.
+#
+# The build log has said every run for weeks that the NHL GAME projection uses no
+# availability input at all, and availability is the only category that has ever paid
+# here, so it was the obvious last enhancement. Measured over 11 seasons, 25,402
+# team-games, valuing each skater by goals plus 0.6 assists plus 0.12 shots and taking
+# each side\'s share of its previous ten games\' production that is in tonight\'s line-up:
+#
+#   with hindsight (who actually played)   +1.43 goals per unit, t = +5.49, p = 4.1e-08
+#   forecast from the last three games     +1.44 goals per unit, t = +4.00, p = 6.5e-05
+#
+# The forecast version barely decays, which is the opposite of the college basketball
+# case and is what made this look certain. And it does not improve a forecast at all:
+# 59.28% of sides against 59.24%, 148 flips right against 144 wrong, p = 0.86, and on the
+# 1,597 games where the sides differ by more than 8% of production it is 60.30% against
+# 60.43% -- slightly worse exactly where it should help most.
+#
+# The reason is written a few hundred lines above this, about the NBA leading man, and I
+# did not apply it here: "the team ratings are fitted on recent games, which already
+# contain every game played without him. Mark him missing on top of that and the same
+# absence is counted twice." A 400-day half-life rating has already absorbed an ongoing
+# absence. The side has been playing without the man and losing, and the rating has
+# fallen accordingly.
+#
+# Which gives the distinction that actually holds across everything tried:
+#
+#   availability PAYS when the absence is NEW or the question is about the MAN.
+#     - the NFL quarterback flag (+3.95 points, se 0.45): a quarterback change is a
+#       discrete step the rating has not seen yet, often in its first game.
+#     - the NHL dress probability and the NFL play probability on the PROP boards: the
+#       question there is one player\'s own output, which no team rating can absorb.
+#   availability does NOT pay when the absence is ONGOING and the question is the TEAM.
+#     - NHL skaters here; the NBA leading man; the college basketball line-up.
+#
+# So the rule is not "use availability". It is: use it where the rating cannot already
+# have learned it. Everything in this file that paid satisfies that, and everything that
+# failed does not.
 # ---------------------------------------------------------------------------------
 NBA_FB_BASE  <- c(C = 0.1309, F = 0.1009, G = 0.0908, PF = 0.0794,
                   PG = 0.0798, SF = 0.0851, SG = 0.0919)
