@@ -1,4 +1,4 @@
-2026-12-22 02:01:23 building the page from /home/runner/work/projections/projections/Projections.R
+2026-12-22 02:31:22 building the page from /home/runner/work/projections/projections/Projections.R
 
 Projections is running.
 Warming the cache in the background.
@@ -26,11 +26,11 @@ NBA star   | window vs season: 8 of 30 team(s) name a different leading man, and
 NBA ingest | 11 of 11 finished game(s) read from the summary feed (110 name(s)); history ends 2026-12-20
 NBA star   | a side missing its leading man measured -3.32 points of margin (se 0.39) on 12000 prior-season game(s) -- used
 NBA roster | 6 of 6 team(s) returned a roster (108 name(s))
-2026-12-22 02:02:37   today  39.9s
+2026-12-22 02:32:31   today  33.9s
 NHL avail  | goalscorer list gated on the injury feed (109 row(s), 65 team(s) keyed); the GAME projection for these 11 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NBA roster | 6 of 6 team(s) returned a roster (108 name(s))
-2026-12-22 02:02:59   nfl    18.5s  3 built, 17 to pick from
-2026-12-22 02:03:05   cfb     5.1s  2 built, 15 to pick from
+2026-12-22 02:32:54   nfl    18.0s  3 built, 17 to pick from
+2026-12-22 02:32:58   cfb     4.8s  2 built, 15 to pick from
 
 ── Slate 2026-12-22 ──
 Slate      | 0 games · none graded yet
@@ -55,19 +55,19 @@ Cache      | 641 files (5.9 MB) · 60 served from disk, 1 fetched
 ── Slate 2026-12-25 ──
 Slate      | 0 games · none graded yet
 Cache      | 641 files (5.9 MB) · 60 served from disk, 1 fetched
-2026-12-22 02:03:31   mlb    19.9s  5 built, 1 to pick from
+2026-12-22 02:33:25   mlb    20.9s  5 built, 1 to pick from
 NHL avail  | goalscorer list gated on the injury feed (NO row(s), no team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (109 row(s), 65 team(s) keyed); the GAME projection for these 11 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-2026-12-22 02:03:32   nhl     1.2s  2 built, 15 to pick from
+2026-12-22 02:33:26   nhl     1.1s  2 built, 15 to pick from
 NBA roster | 6 of 6 team(s) returned a roster (108 name(s))
 NBA roster | 30 of 30 team(s) returned a roster (530 name(s))
 NBA roster | 10 of 10 team(s) returned a roster (175 name(s))
-2026-12-22 02:03:36   nba     3.6s  4 built, 16 to pick from
+2026-12-22 02:33:29   nba     3.4s  4 built, 16 to pick from
 CBB target | 21419 of 21495 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 76 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
 CBB scores | latest final: 2026-12-21 (1 day(s) behind today) | 2660 final game(s) this season | today 2026-12-22 has 87 game(s), 0 final | 64 score(s) came from the live scoreboard, not the season file | 5 listed the other way round (neutral site) and were swapped to match
 CBB avail  | 87 game(s) on this date, 75 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 65 game(s) on this date, 47 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 87 game(s) on this date, 75 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 10 game(s) on this date, 9 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
-2026-12-22 02:03:40   cbb     0.3s  3 built, 16 to pick from
-2026-12-22 02:03:40 built 21420 KB in 138s
+2026-12-22 02:33:32   cbb     0.3s  3 built, 16 to pick from
+2026-12-22 02:33:32 built 21420 KB in 129s
