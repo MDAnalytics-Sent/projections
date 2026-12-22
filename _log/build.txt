@@ -1,4 +1,4 @@
-2026-12-21 21:57:09 building the page from /home/runner/work/projections/projections/Projections.R
+2026-12-21 22:27:08 building the page from /home/runner/work/projections/projections/Projections.R
 
 Projections is running.
 Warming the cache in the background.
@@ -27,12 +27,12 @@ NBA ingest | 9 of 9 finished game(s) read from the summary feed (90 name(s)); hi
 NBA star   | a side missing its leading man measured -3.32 points of margin (se 0.39) on 12000 prior-season game(s) -- used
 NBA roster | 20 of 20 team(s) returned a roster (352 name(s))
 NBA line-up| 10 of 10 game(s) within 8h of tip-off returned a five (100 name(s))
-2026-12-21 21:58:18   today  34.9s
+2026-12-21 22:28:17   today  34.5s
 NHL avail  | goalscorer list gated on the injury feed (109 row(s), 65 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NBA roster | 20 of 20 team(s) returned a roster (352 name(s))
 NBA line-up| 10 of 10 game(s) within 8h of tip-off returned a five (100 name(s))
-2026-12-21 21:58:42   nfl    19.0s  3 built, 17 to pick from
-2026-12-21 21:58:52   cfb     5.3s  2 built, 15 to pick from
+2026-12-21 22:28:41   nfl    18.8s  3 built, 17 to pick from
+2026-12-21 22:28:46   cfb     5.5s  2 built, 15 to pick from
 
 ── Slate 2026-12-21 ──
 Slate      | 0 games · none graded yet
@@ -57,22 +57,22 @@ Cache      | 640 files (5.9 MB) · 59 served from disk, 1 fetched
 ── Slate 2026-12-24 ──
 Slate      | 0 games · none graded yet
 Cache      | 640 files (5.9 MB) · 59 served from disk, 1 fetched
-2026-12-21 21:59:20   mlb    21.8s  5 built, 1 to pick from
+2026-12-21 22:29:14   mlb    21.4s  5 built, 1 to pick from
 NHL avail  | goalscorer list gated on the injury feed (NO row(s), no team(s) keyed); the GAME projection for these 9 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (109 row(s), 65 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (109 row(s), 65 team(s) keyed); the GAME projection for these 11 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-2026-12-21 21:59:22   nhl     1.9s  3 built, 16 to pick from
+2026-12-21 22:29:15   nhl     1.9s  3 built, 16 to pick from
 NBA roster | 20 of 20 team(s) returned a roster (352 name(s))
 NBA line-up| 10 of 10 game(s) within 8h of tip-off returned a five (100 name(s))
 NBA roster | 6 of 6 team(s) returned a roster (108 name(s))
 NBA roster | 30 of 30 team(s) returned a roster (530 name(s))
-2026-12-21 21:59:26   nba     4.1s  4 built, 16 to pick from
-CBB target | 21419 of 21492 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 73 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
-CBB scores | latest final: 2026-12-21 (0 day(s) behind today) | 2657 final game(s) this season | today 2026-12-21 has 65 game(s), 61 final | 61 score(s) came from the live scoreboard, not the season file | 5 listed the other way round (neutral site) and were swapped to match
+2026-12-21 22:29:19   nba     4.0s  4 built, 16 to pick from
+CBB target | 21419 of 21494 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 75 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
+CBB scores | latest final: 2026-12-21 (0 day(s) behind today) | 2659 final game(s) this season | today 2026-12-21 has 65 game(s), 63 final | 63 score(s) came from the live scoreboard, not the season file | 5 listed the other way round (neutral site) and were swapped to match
 CBB avail  | 65 game(s) on this date, 47 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 37 game(s) on this date, 33 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 65 game(s) on this date, 47 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 87 game(s) on this date, 75 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 10 game(s) on this date, 9 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
-2026-12-21 21:59:29   cbb     0.5s  4 built, 17 to pick from
-2026-12-21 21:59:29 built 21294 KB in 140s
+2026-12-21 22:29:22   cbb     0.5s  4 built, 17 to pick from
+2026-12-21 22:29:22 built 21294 KB in 134s
