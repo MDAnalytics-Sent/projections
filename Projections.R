@@ -4158,7 +4158,9 @@ NFL_INJ_TTL <- 30    # minutes; the feed moves during the day, unlike the weekly
 # no date, so without this it marks a side down in week 18 for a hamstring pulled in
 # November -- 34 sides were flagged across 137 remaining games on the first build, most of
 # them months away. A man out this week is usually back by next month; the weekly report
-# is dated and needs no such limit. Same reasoning as CFB_QB_STALE, pointing forwards.
+# is dated and needs no such limit. This one is genuinely about the calendar, which is why
+# it stays in days -- unlike the college staleness rule it used to cite, which was asking
+# whether DATA was missing and got that wrong by measuring time.
 NFL_INJ_HORIZON_D <- 10
 NFL_INJ_OUT <- c("out", "doubtful", "injured reserve", "suspension", "suspended",
                  "physically unable to perform", "non football injury",
@@ -6301,7 +6303,8 @@ CFB_INJ_OUT <- c("out", "doubtful", "injured reserve", "suspension", "suspended"
                  "out for season", "season-ending injury")
 CFB_QB_N    <- 5L    # recent games the starting passer is read from
 CFB_QB_ATT  <- 20L   # attempts over them before he counts as the starter
-CFB_QB_STALE <- 14   # days after which a team's box data is too old to read anything from
+CFB_QB_MISS <- 2     # days of slack between the last scheduled game and the last one on
+                     # file; past this the release is missing a game and nothing is read
 # Points taken off a side whose established passer did not throw in its last game.
 #
 # I twice reported that this was not worth adjusting for, and twice I was measuring it
@@ -6330,6 +6333,35 @@ CFB_QB_STALE <- 14   # days after which a team's box data is too old to read any
 # seasons. Mean margin error barely moves (-0.14 points, p = 0.35) because margins carry
 # an 18-point spread; that is the wrong gate for a board whose job is to pick a side.
 CFB_QB_PTS <- 3.5
+# ...but NOT in the postseason, where the same flag means something else entirely.
+#
+# Measured on 744 bowl and playoff team-games, 2016-2025. The man who opened his team's
+# season misses its bowl 29.6% of the time, against 21.7% in the regular season -- a third
+# of bowl sides take the field without him, which is the opt-out season doing exactly what
+# everyone says it does. The box-score flag finds him: 82.0% of flagged sides are indeed
+# without him, against 14.4% of unflagged ones (p = 1.8e-60), stronger than in the regular
+# season. And on margin it is worth nothing at all: -0.35 points (p = 0.82), 19 picks
+# flipped right against 18 wrong.
+#
+# Splitting the absences says why, on 370 games with a strength control:
+#
+#   absence already running when the season ended   +0.38 points (se 1.70, p = 0.83)
+#   absence NEW since the team's last game           +7.98 points (se 2.17, p = 0.00027)
+#
+# The flag can only ever find the first kind. A month after the fact, the team has played
+# out its season without him and the record the rating is built on already contains every
+# one of those games -- the same reason NHL skater availability measured +1.43 goals with
+# hindsight and moved no forecast at all. The second kind is the one that costs, and it is
+# nearly eight points, the largest availability effect measured anywhere in this project.
+# It is also invisible here by construction: he played the last game, so no box score can
+# show it. Capturing it needs a source that publishes who has opted out, and there is
+# none wired -- ESPN's college injuries feed answers with three rows for the whole sport,
+# and sportsdataverse publishes no dated portal release (probed: 404, while the roster tag
+# it sits beside answers 200).
+#
+# So in the postseason the mark is shown and the number is left alone. A 3.5-point
+# deduction there would be asserting the measurement that came back at +0.38.
+CFB_QB_POST_PTS <- 0
 CFB_QB_K     <- 60   # attempts of shrinkage toward the league rate when rating a passer
 CFB_QB_LGYPA <- 7.28 # league yards an attempt, over 10,896 passer-games since 2023
 
@@ -6403,6 +6435,19 @@ cfb_qb <- function(upto = NULL) {
   if (!is.null(upto)) z <- z[z$ko < upto, , drop = FALSE]
   if (!nrow(z)) return(NULL)
   ref <- if (!is.null(upto)) upto else max(z$ko)
+  # Staleness is a question about MISSING DATA, not about the calendar, and measuring it
+  # in days answers the wrong one. Every team in the postseason last played three to five
+  # weeks ago because the sport stops, not because its box data is absent: on 22 December
+  # the fourteen-day rule marked all 32 sides on the bowl board unreadable and the flag
+  # checked nobody at all, in the one week of the year when a side missing its passer is
+  # most likely and least priced in. So ask what was actually meant -- does the box
+  # release cover this team's most recent SCHEDULED game? A team on a bye, or a whole
+  # sport on a layoff, is then current; a team whose last game never made the release is
+  # stale however recent it was.
+  sg <- rbind(data.frame(team = as.character(sch$home_id), ko = sch$ko, stringsAsFactors = FALSE),
+              data.frame(team = as.character(sch$away_id), ko = sch$ko, stringsAsFactors = FALSE))
+  sg <- sg[!is.na(sg$team) & !is.na(sg$ko) & sg$ko < ref, , drop = FALSE]
+  last_sched <- if (nrow(sg)) tapply(as.numeric(sg$ko), sg$team, max) else numeric(0)
   do.call(rbind, lapply(split(seq_len(nrow(z)), z$team), function(i) {
     w0 <- z[i, , drop = FALSE]
     w0 <- w0[order(w0$ko), , drop = FALSE]
@@ -6474,7 +6519,11 @@ cfb_qb <- function(upto = NULL) {
     # means nothing about Saturday: flagging on it marked 31% of teams, against a 12.8%
     # base rate, and almost none of them were on the board at all.
     last <- max(w$ko)
-    stale <- as.numeric(difftime(ref, last, units = "days")) > CFB_QB_STALE
+    # match(), not [[ ]]: a team absent from the lookup must return NA, not an error.
+    ls <- unname(last_sched[match(r$team[1], names(last_sched))])
+    stale <- !is.finite(ls) ||
+      as.numeric(difftime(as.POSIXct(ls, origin = "1970-01-01", tz = TZ_ET), last,
+                          units = "days")) > CFB_QB_MISS
     inlast <- abs(as.numeric(w$ko) - as.numeric(last)) < 1
     r$missed_last <- if (stale) NA_integer_
                      else as.integer(!any(inlast & w$pid == r$pid[1]))
@@ -6976,7 +7025,10 @@ cfb_predict <- function(panel, F, endr, ents, m, g, cutoff, qbout = NULL) {
   if (!is.null(qbout) && length(qbout)) {
     hf <- as.character(g$home_id) %in% names(qbout)
     af <- as.character(g$away_id) %in% names(qbout)
-    qa <- CFB_QB_PTS * (as.integer(af) - as.integer(hf))
+    # Per game, not per board: the deduction depends on which side of the regular season
+    # the game sits on -- see CFB_QB_POST_PTS for the measurement.
+    pts <- ifelse(as.numeric(g$week) > CFB_REG_MAX, CFB_QB_POST_PTS, CFB_QB_PTS)
+    qa <- pts * (as.integer(af) - as.integer(hf))
   }
   pred <- pred + qa
   conf <- as.numeric(stats::predict(m$conf, newdata = data.frame(pred = pred), type = "response"))
@@ -12569,10 +12621,13 @@ server <- function(input, output, session) {
     b <- cboard(); req(b)
     d <- cdat(); g <- b$g
     cn <- function(i) cfb_name(d, i)
-    # A side without its starting quarterback is marked, AND the projection beside it is
-    # marked down CFB_QB_PTS points -- see that constant for the measurement, and for the
-    # two ways I got this wrong before believing it.
+    # A side without its starting quarterback is marked. In the regular season the
+    # projection beside it is also marked down CFB_QB_PTS points; in the postseason it is
+    # not, because there the flag only ever finds a month-old absence the season record
+    # already contains. See CFB_QB_POST_PTS for both measurements, and CFB_QB_PTS for the
+    # two ways I got the regular-season one wrong before believing it.
     qbo <- b$qbout %||% character(0)
+    post_board <- isTRUE(suppressWarnings(max(as.numeric(g$week), na.rm = TRUE)) > CFB_REG_MAX)
     qbm <- function(i) {
       k <- as.character(i)
       if (!(k %in% names(qbo))) return("")
@@ -12580,8 +12635,12 @@ server <- function(input, output, session) {
       # "QB2", not "no QB". The side has a quarterback -- Michigan threw 32 attempts last
       # week -- just not the man its rating was built on. Saying "no QB" overstates it,
       # and a mark a reader can see is wrong is worse than none.
-      sprintf('<span class="qbout" title="Not the quarterback this team&apos;s rating was built on. %s. The projection below is marked down %.1f points for it. Measured against ratings fitted only on games where both starters played, a missing passer costs 5.0 points (p = 1e-07); on the flag that can be known before kick-off, where he returns 60%%%% of the time, it is 3.5 (p = 3e-06, four seasons, all negative). Fitted on other seasons and applied to the one held out, it calls the side right 63.9%%%% of the time against 59.7%%%% without it.">QB2</span>',
-              dash_esc(why), CFB_QB_PTS)
+      if (post_board)
+        sprintf('<span class="qbout" title="Not the quarterback this team&apos;s rating was built on. %s. The projection below is NOT marked down for it. Across 370 bowl and playoff games an absence that was already running when the season ended is worth +0.4 points (p = 0.83) -- the team played the rest of its season without him, so the record the rating is built on already contains it. The absence that does cost is the man who played the finale and then sat the bowl out, worth 8.0 points (p = 0.0003), and no box score can show that one.">QB2</span>',
+                dash_esc(why))
+      else
+        sprintf('<span class="qbout" title="Not the quarterback this team&apos;s rating was built on. %s. The projection below is marked down %.1f points for it. Measured against ratings fitted only on games where both starters played, a missing passer costs 5.0 points (p = 1e-07); on the flag that can be known before kick-off, where he returns 60%%%% of the time, it is 3.5 (p = 3e-06, four seasons, all negative). Fitted on other seasons and applied to the one held out, it calls the side right 63.9%%%% of the time against 59.7%%%% without it.">QB2</span>',
+                dash_esc(why), CFB_QB_PTS)
     }
     matchup <- vapply(seq_len(nrow(g)), function(i) sprintf(
       '%s<span class="tm">%s</span>%s<span class="at">@</span>%s<span class="tm">%s</span>%s',
