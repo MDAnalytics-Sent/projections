@@ -6249,7 +6249,9 @@ CFB_PW       <- 40
 CFB_PW_G     <- 3
 CFB_RHO      <- 0.9
 CFB_END_LAM  <- 25
-CFB_MAX_WEEK <- 16
+CFB_REG_MAX  <- 16
+CFB_MAX_WEEK <- 24
+CFB_SCHEMA   <- 2L   # 2: bowls and the playoff included in the schedule and the panel
 CFB_TBD_UTC  <- "19:00"
 CFB_PRIOR_X  <- c("last_rating", "tal_z", "R_scr", "I_scr", "I_dv")
 CFB_REL      <- "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
@@ -6620,7 +6622,8 @@ cfb_sched <- function() {
               "home_points", "away_points", "fbs_game")
     if (!all(need %in% names(d))) return(NULL)
     part <- if ("fbs_participant" %in% names(d)) d$fbs_participant %in% TRUE else d$fbs_game %in% TRUE
-    d <- d[d$season_type == "regular" & (part | d$fbs_game %in% TRUE), ]
+    d <- d[d$season_type %in% c("regular", "postseason") &
+             (part | d$fbs_game %in% TRUE), ]
     tbd <- if ("start_time_tbd" %in% names(d)) d$start_time_tbd %in% TRUE else rep(FALSE, nrow(d))
     ko <- cfb_iso(d$start_date)
     fb <- as.POSIXct(paste(substr(as.character(d$start_date), 1, 10), CFB_TBD_UTC),
@@ -6628,6 +6631,7 @@ cfb_sched <- function() {
     ko[tbd | is.na(ko)] <- fb[tbd | is.na(ko)]
     data.frame(game_id = as.character(d$game_id), season = as.integer(d$season),
                week = as.integer(d$week), ko = ko,
+               post = d$season_type == "postseason",
                home_id = as.character(d$home_id), away_id = as.character(d$away_id),
                home_team = d$home_team, away_team = d$away_team,
                home_score = suppressWarnings(as.numeric(d$home_points)),
@@ -6638,7 +6642,30 @@ cfb_sched <- function() {
   })
   s <- dplyr::bind_rows(out)
   if (!nrow(s)) stop("No college football schedule could be loaded.")
-  s <- s[!is.na(s$ko) & s$week >= 1 & s$week <= CFB_MAX_WEEK, ]
+  # Bowls and the playoff arrive from the feed as season_type "postseason" carrying week 1
+  # for every one of them -- the College Football Playoff first round and the Gasparilla
+  # Bowl both sit on the same week number as the opening Saturday in September. The loader
+  # kept only "regular", so for twelve seasons not one bowl has reached the board, and
+  # because the panel merges on this schedule, not one has reached the RATINGS either.
+  # Lay them out after the regular season, one bucket per calendar week.
+  s <- s[!is.na(s$ko) & (s$post | (s$week >= 1 & s$week <= CFB_REG_MAX)), ]
+  if (any(s$post)) {
+    for (y in unique(s$season[s$post])) {
+      i <- which(s$post & s$season == y)
+      iso <- format(as.Date(s$ko[i]), "%G%V")
+      k <- tapply(as.numeric(s$ko[i]), iso, min)
+      w <- CFB_REG_MAX + match(iso, names(k)[order(k)])
+      # A season longer than the buckets allow would otherwise lose its title game without
+      # a word. Hold it in the last bucket and say so.
+      if (any(w > CFB_MAX_WEEK)) {
+        mlog(sprintf("CFB post   | %d postseason game(s) in %d ran past week %d; held in the last bucket",
+                     sum(w > CFB_MAX_WEEK), y, CFB_MAX_WEEK))
+        w <- pmin(w, CFB_MAX_WEEK)
+      }
+      s$week[i] <- w
+    }
+  }
+  s <- s[!is.na(s$week) & s$week >= 1 & s$week <= CFB_MAX_WEEK, ]
   attr(s$ko, "tzone") <- TZ_ET
   s$final_at  <- s$ko + FINAL_AFTER_H * 3600
   s$has_score <- !is.na(s$home_score) & !is.na(s$away_score)
@@ -6730,7 +6757,7 @@ cfb_rate <- function(g, ents, lam, prior = NULL, pw = 0) {
 }
 
 cfb_end <- function(panel) {
-  f <- cfb_path("end")
+  f <- cfb_path(sprintf("end_s%d", CFB_SCHEMA))
   cur <- max(panel$season)
   e <- if (file.exists(f)) try(readRDS(f), silent = TRUE) else NULL
   if (inherits(e, "try-error") || !is.list(e)) e <- list()
@@ -6747,7 +6774,7 @@ cfb_end <- function(panel) {
 }
 
 cfb_roster_feats <- function() {
-  f <- cfb_path("rfeat")
+  f <- cfb_path(sprintf("rfeat_s%d", CFB_SCHEMA))
   cache <- if (file.exists(f)) try(readRDS(f), silent = TRUE) else NULL
   if (inherits(cache, "try-error")) cache <- NULL
   need <- CFB_SEASONS[CFB_SEASONS > min(CFB_SEASONS)]
@@ -6893,7 +6920,7 @@ cfb_week_rows <- function(panel, F, endr, season_, ents) {
 }
 
 cfb_rows <- function(panel, F, endr, ents, upto) {
-  f <- cfb_path("rows")
+  f <- cfb_path(sprintf("rows_s%d", CFB_SCHEMA))
   R <- if (file.exists(f)) try(readRDS(f), silent = TRUE) else NULL
   if (inherits(R, "try-error") || !is.data.frame(R)) R <- NULL
   have <- if (is.null(R)) integer(0) else unique(R$season)
@@ -7014,6 +7041,23 @@ cfb_current_season <- function(sch, now) {
   y <- sch$season[!is.na(sch$ko) & sch$ko <= now]
   if (!length(y)) return(min(CFB_PICK))
   as.integer(max(y))
+}
+
+# Weeks past the regular season are bowl buckets. A bare "18" tells the reader nothing, so
+# label those with the dates they cover.
+cfb_week_choices <- function(sch, season_) {
+  base <- stats::setNames(as.character(1:CFB_REG_MAX), as.character(1:CFB_REG_MAX))
+  g <- sch[sch$season == season_ & !is.na(sch$ko), ]
+  w <- sort(unique(g$week))
+  if (!length(w)) return(base)
+  lab <- vapply(w, function(k) {
+    if (k <= CFB_REG_MAX) return(as.character(k))
+    dd <- as.Date(g$ko[g$week == k])
+    if (format(min(dd), "%b") == format(max(dd), "%b"))
+      sprintf("Bowls %s\u2013%s", format(min(dd), "%b %d"), format(max(dd), "%d"))
+    else sprintf("Bowls %s\u2013%s", format(min(dd), "%b %d"), format(max(dd), "%b %d"))
+  }, character(1))
+  stats::setNames(as.character(w), lab)
 }
 
 cfb_current_week <- function(sch, season_, now) {
@@ -11749,7 +11793,11 @@ ui <- fluidPage(
           fluidRow(
             column(3, selectInput("cseason", "Season", choices = rev(CFB_PICK),
                                   selected = max(CFB_PICK))),
-            column(3, selectInput("cweek", "Week", choices = 1:CFB_MAX_WEEK, selected = 1)),
+            column(3, selectInput("cweek", "Week", selected = 1,
+                                  choices = c(stats::setNames(as.character(1:CFB_REG_MAX),
+                                                              as.character(1:CFB_REG_MAX)),
+                                              stats::setNames(as.character((CFB_REG_MAX + 1):CFB_MAX_WEEK),
+                                                              paste("Bowls", seq_len(CFB_MAX_WEEK - CFB_REG_MAX)))))),
             column(6, br(), actionButton("crefresh", "Refresh data", class = "btn-run"))
           ),
           uiOutput("crecord"),
@@ -12383,7 +12431,8 @@ server <- function(input, output, session) {
       updateSelectInput(session, "cseason", selected = as.character(cs))
     wk <- url_state$cweek %||% cfb_current_week(d$sch, cs, now)
     cwk_gate$target <- wk
-    updateSelectInput(session, "cweek", selected = as.character(wk))
+    updateSelectInput(session, "cweek", choices = cfb_week_choices(d$sch, cs),
+                      selected = as.character(wk))
     cwk_init(TRUE)
   }))
 
