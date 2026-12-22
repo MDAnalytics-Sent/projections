@@ -12496,6 +12496,31 @@ server <- function(input, output, session) {
           mlog("CFB qb     | no passer identified anywhere -- check the box files carry a passing category")
         if (is.na(ni))
           mlog(sprintf("CFB qb     | the college injuries endpoint gave nothing: %s", CFB_INJ_URL))
+        # Bowl season asks a different question than the rest of the year. A lot of players
+        # sit these games out by choice, and that absence is NEW -- the rating was built on
+        # a season in which they played every week, so it cannot have learned it. That is
+        # the one shape of availability this project has measured to pay. But before
+        # building anything on the feed, find out whether it says so at all, and in what
+        # words: an opt-out may arrive as "out", under some kind of its own, or not at all.
+        if (!is.null(iv) && nrow(iv) && suppressWarnings(max(g$week, na.rm = TRUE)) > CFB_REG_MAX) {
+          wc <- function(v) {
+            t <- sort(table(tolower(v[!is.na(v) & v != ""])), decreasing = TRUE)
+            if (!length(t)) return("none")
+            paste(sprintf("%s=%d", names(t), as.integer(t)), collapse = ", ")
+          }
+          mlog(sprintf("CFB bowl   | feed status words: %s", wc(iv$status)))
+          mlog(sprintf("CFB bowl   | feed kind words: %s", wc(iv$kind)))
+          bt <- unique(c(as.character(g$home_id), as.character(g$away_id)))
+          jv <- iv; jv$tid <- if (length(tk)) unname(tk[jv$tkey]) else NA_character_
+          jb <- jv[!is.na(jv$tid) & jv$tid %in% bt, , drop = FALSE]
+          mlog(sprintf("CFB bowl   | %d of %d side(s) on this board are keyed to the feed; %d row(s) for them, %d marked out",
+                       length(unique(jb$tid)), length(bt), nrow(jb), sum(jb$out %in% TRUE)))
+          ob <- jb[jb$out %in% TRUE, , drop = FALSE]
+          if (nrow(ob))
+            mlog(sprintf("CFB bowl   | sample: %s",
+                         paste(utils::head(sprintf("%s (%s/%s)", ob$full, ob$status, ob$kind), 12),
+                               collapse = "; ")))
+        }
       }
     }
     # The flag is settled BEFORE the projection, because the projection now uses it: a
