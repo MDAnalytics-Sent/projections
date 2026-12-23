@@ -1667,7 +1667,7 @@
 "NCAAF","401874410","2026-12-22 22:00:00","Toledo @ Georgia Southern","Georgia Southern","home",0.722,0.7958,1.206,-0.1292,"DraftKings","2026-12-22 21:36:41","W",0.206
 "NBA","401910169","2026-12-23 00:00:00","Toronto Raptors @ Washington Wizards","Toronto Raptors","away",0.6132,0.5252,1.826,0.12,"DraftKings","2026-12-22 23:36:00","L",-1
 "NHL","401892988","2026-12-23 00:00:00","Toronto @ Detroit","Detroit","home",0.642,0.583,1.645,0.0562,"DraftKings","2026-12-22 23:36:00","W",0.645
-"NHL","401892983","2026-12-23 00:00:00","St. Louis @ Tampa Bay","Tampa Bay","home",0.6576,0.675,1.42,-0.0661,"DraftKings","2026-12-22 23:36:00",NA,NA
+"NHL","401892983","2026-12-23 00:00:00","St. Louis @ Tampa Bay","Tampa Bay","home",0.6576,0.675,1.42,-0.0661,"DraftKings","2026-12-22 23:36:00","L",-1
 "NHL","401892987","2026-12-23 00:00:00","Montréal @ Columbus","Montréal","away",0.5306,0.5934,1.617,-0.1419,"DraftKings","2026-12-22 23:36:00","L",-1
 "NHL","401892986","2026-12-23 00:00:00","Buffalo @ Pittsburgh","Pittsburgh","home",0.5352,0.4826,1.98,0.06,"DraftKings","2026-12-22 23:36:00","L",-1
 "NHL","401892984","2026-12-23 00:00:00","Boston @ New York","New York","home",0.5261,0.4826,1.98,0.042,"DraftKings","2026-12-22 23:36:00","W",0.98
@@ -1679,4 +1679,4 @@
 "NCAAF","401874411","2026-12-23 01:30:00","Arizona State @ Washington","Washington","home",0.6631,0.7508,1.278,-0.1528,"DraftKings","2026-12-23 01:20:56",NA,NA
 "NHL","401892993","2026-12-23 02:30:00","Vegas @ Anaheim","Anaheim","home",0.5485,0.4892,1.952,0.0709,"DraftKings","2026-12-23 02:20:47",NA,NA
 "NHL","401892992","2026-12-23 02:40:00","San Jose @ Seattle","Seattle","home",0.5334,0.4739,2.02,0.0774,"DraftKings","2026-12-23 02:20:47",NA,NA
-"NBA","401910171","2026-12-23 03:30:00","Dallas Mavericks @ Golden State Warriors","Dallas Mavericks","away",0.5204,0.5807,1.654,-0.1394,"DraftKings","2026-12-23 02:51:02",NA,NA
+"NBA","401910171","2026-12-23 03:30:00","Dallas Mavericks @ Golden State Warriors","Dallas Mavericks","away",0.5204,0.5807,1.654,-0.1394,"DraftKings","2026-12-23 03:20:39",NA,NA
