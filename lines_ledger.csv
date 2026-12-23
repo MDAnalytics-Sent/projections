@@ -1680,22 +1680,22 @@
 "NHL","401892993","2026-12-23 02:30:00","Vegas @ Anaheim","Anaheim","home",0.5485,0.4892,1.952,0.0709,"DraftKings","2026-12-23 02:20:47","W",0.952
 "NHL","401892992","2026-12-23 02:40:00","San Jose @ Seattle","Seattle","home",0.5334,0.4739,2.02,0.0774,"DraftKings","2026-12-23 02:20:47","L",-1
 "NBA","401910171","2026-12-23 03:30:00","Dallas Mavericks @ Golden State Warriors","Dallas Mavericks","away",0.5204,0.5807,1.654,-0.1394,"DraftKings","2026-12-23 03:20:39","W",0.654
-"NCAAF","401874412","2026-12-23 19:00:00","Louisiana @ Jacksonville State","Louisiana","away",0.6141,0.675,1.42,-0.1278,"DraftKings","2026-12-23 18:52:50",NA,NA
-"NBA","401910172","2026-12-24 00:00:00","Detroit Pistons @ Atlanta Hawks","Atlanta Hawks","home",0.5894,0.5475,1.752,0.0326,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910173","2026-12-24 00:00:00","Charlotte Hornets @ Orlando Magic","Orlando Magic","home",0.6905,0.5996,1.602,0.1065,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910174","2026-12-24 00:00:00","Cleveland Cavaliers @ Washington Wizards","Cleveland Cavaliers","away",0.5778,0.7404,1.298,-0.2502,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910175","2026-12-24 00:30:00","Portland Trail Blazers @ Boston Celtics","Boston Celtics","home",0.7462,0.7902,1.216,-0.0927,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910176","2026-12-24 00:30:00","San Antonio Spurs @ Brooklyn Nets","San Antonio Spurs","away",0.7642,0.8047,1.194,-0.0874,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910177","2026-12-24 00:30:00","Chicago Bulls @ Miami Heat","Miami Heat","home",0.7154,0.7446,1.29,-0.0773,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910178","2026-12-24 00:30:00","Utah Jazz @ New York Knicks","New York Knicks","home",0.711,0.6798,1.413,0.0047,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910179","2026-12-24 00:30:00","Houston Rockets @ Philadelphia 76ers","Houston Rockets","away",0.7181,0.6583,1.459,0.0475,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910180","2026-12-24 01:00:00","Toronto Raptors @ Memphis Grizzlies","Memphis Grizzlies","home",0.7047,0.687,1.398,-0.0145,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910181","2026-12-24 01:00:00","Minnesota Timberwolves @ Milwaukee Bucks","Minnesota Timberwolves","away",0.8028,0.7982,1.204,-0.0337,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910182","2026-12-24 01:00:00","Oklahoma City Thunder @ New Orleans Pelicans","Oklahoma City Thunder","away",0.6351,0.5598,1.714,0.0888,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910183","2026-12-24 02:00:00","Indiana Pacers @ Phoenix Suns","Phoenix Suns","home",0.5743,0.5316,1.806,0.0374,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910184","2026-12-24 03:00:00","Denver Nuggets @ Los Angeles Lakers","Los Angeles Lakers","home",0.6676,0.5986,1.602,0.0698,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910185","2026-12-24 03:00:00","Dallas Mavericks @ Sacramento Kings","Dallas Mavericks","away",0.7335,0.7008,1.37,0.0051,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NBA","401910186","2026-12-24 03:30:00","Golden State Warriors @ LA Clippers","Golden State Warriors","away",0.5625,0.6097,1.575,-0.1142,"DraftKings","2026-12-23 22:19:22",NA,NA
+"NCAAF","401874412","2026-12-23 19:00:00","Louisiana @ Jacksonville State","Louisiana","away",0.6141,0.675,1.42,-0.1278,"DraftKings","2026-12-23 18:52:50","W",0.42
 "NCAAF","401874413","2026-12-23 22:30:00","UTSA @ Air Force","Air Force","home",0.6521,0.7441,1.29,-0.1588,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NCAAF","401915245","2026-12-24 00:30:00","Stanford @ Oregon State","Oregon State","home",0.8858,0.5108,1.87,0.6561,"DraftKings","2026-12-23 22:19:22",NA,NA
-"NCAAF","401874414","2026-12-24 02:00:00","Liberty @ New Mexico","Liberty","away",0.5018,0.583,1.645,-0.1744,"DraftKings","2026-12-23 22:19:22",NA,NA
+"NBA","401910172","2026-12-24 00:00:00","Detroit Pistons @ Atlanta Hawks","Atlanta Hawks","home",0.5894,0.5475,1.752,0.0326,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910173","2026-12-24 00:00:00","Charlotte Hornets @ Orlando Magic","Orlando Magic","home",0.6905,0.5996,1.602,0.1065,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910174","2026-12-24 00:00:00","Cleveland Cavaliers @ Washington Wizards","Cleveland Cavaliers","away",0.5778,0.7404,1.298,-0.2502,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910175","2026-12-24 00:30:00","Portland Trail Blazers @ Boston Celtics","Boston Celtics","home",0.7462,0.7902,1.216,-0.0927,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910176","2026-12-24 00:30:00","San Antonio Spurs @ Brooklyn Nets","San Antonio Spurs","away",0.7642,0.7986,1.203,-0.0804,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910177","2026-12-24 00:30:00","Chicago Bulls @ Miami Heat","Miami Heat","home",0.7154,0.7446,1.29,-0.0773,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910178","2026-12-24 00:30:00","Utah Jazz @ New York Knicks","New York Knicks","home",0.711,0.7247,1.326,-0.0575,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910179","2026-12-24 00:30:00","Houston Rockets @ Philadelphia 76ers","Houston Rockets","away",0.7181,0.6583,1.459,0.0475,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910180","2026-12-24 01:00:00","Toronto Raptors @ Memphis Grizzlies","Memphis Grizzlies","home",0.7047,0.687,1.398,-0.0145,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910181","2026-12-24 01:00:00","Minnesota Timberwolves @ Milwaukee Bucks","Minnesota Timberwolves","away",0.8028,0.8051,1.193,-0.0419,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910182","2026-12-24 01:00:00","Oklahoma City Thunder @ New Orleans Pelicans","Oklahoma City Thunder","away",0.6351,0.5598,1.714,0.0888,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910183","2026-12-24 02:00:00","Indiana Pacers @ Phoenix Suns","Phoenix Suns","home",0.5743,0.5316,1.806,0.0374,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910184","2026-12-24 03:00:00","Denver Nuggets @ Los Angeles Lakers","Los Angeles Lakers","home",0.6676,0.5986,1.602,0.0698,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910185","2026-12-24 03:00:00","Dallas Mavericks @ Sacramento Kings","Dallas Mavericks","away",0.7335,0.7008,1.37,0.0051,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NBA","401910186","2026-12-24 03:30:00","Golden State Warriors @ LA Clippers","Golden State Warriors","away",0.5625,0.6097,1.575,-0.1142,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NCAAF","401915245","2026-12-24 00:30:00","Stanford @ Oregon State","Oregon State","home",0.8858,0.5174,1.847,0.6365,"DraftKings","2026-12-23 22:49:10",NA,NA
+"NCAAF","401874414","2026-12-24 02:00:00","Liberty @ New Mexico","Liberty","away",0.5018,0.583,1.645,-0.1744,"DraftKings","2026-12-23 22:49:10",NA,NA
