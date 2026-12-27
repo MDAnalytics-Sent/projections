@@ -1730,7 +1730,7 @@
 "NCAAF","401874422","2026-12-27 00:30:00","Minnesota @ UCF","UCF","home",0.6669,0.5996,1.602,0.0686,"DraftKings","2026-12-27 00:02:56","W",0.602
 "NBA","401910192","2026-12-27 01:00:00","Detroit Pistons @ Chicago Bulls","Detroit Pistons","away",0.6008,0.6238,1.538,-0.0761,"DraftKings","2026-12-27 00:32:31","W",0.538
 "NBA","401910193","2026-12-27 01:00:00","Phoenix Suns @ Dallas Mavericks","Dallas Mavericks","home",0.6589,0.5696,1.685,0.1103,"DraftKings","2026-12-27 00:32:31","W",0.685
-"NFL","401873147","2026-12-27 01:00:00","Commanders @ Vikings","Vikings","home",0.5568,0.7237,1.329,-0.26,"DraftKings","2026-12-27 00:32:31",NA,NA
+"NFL","401873147","2026-12-27 01:00:00","Commanders @ Vikings","Vikings","home",0.5568,0.7237,1.329,-0.26,"DraftKings","2026-12-27 00:32:31","L",-1
 "NHL","401892998","2026-12-27 01:00:00","Columbus Blue Jackets @ Washington Capitals","Washington Capitals","home",0.6031,0.6225,1.541,-0.0708,"DraftKings","2026-12-27 00:32:31","W",0.541
 "NHL","401893002","2026-12-27 03:00:00","Vancouver Canucks @ Calgary Flames","Calgary Flames","home",0.5937,0.6164,1.556,-0.0764,"DraftKings","2026-12-27 02:33:42",NA,NA
 "NHL","401893003","2026-12-27 03:00:00","Utah Mammoth @ Los Angeles Kings","Los Angeles Kings","home",0.5105,0.4573,2.1,0.0721,"DraftKings","2026-12-27 02:33:42",NA,NA
