@@ -1747,12 +1747,12 @@
 "NFL","401873152","2026-12-27 21:05:00","Titans @ Raiders","Titans","away",0.5303,0.4365,2.2,0.1666,"DraftKings","2026-12-27 21:02:55","L",-1
 "NFL","401873153","2026-12-27 21:25:00","49ers @ Chiefs","49ers","away",0.524,0.5295,1.813,-0.05,"DraftKings","2026-12-27 21:02:55","L",-1
 "NHL","401893007","2026-12-27 22:00:00","New York Rangers @ St. Louis Blues","St. Louis Blues","home",0.5443,0.5514,1.741,-0.0526,"DraftKings","2026-12-27 21:32:37","L",-1
-"NBA","401910196","2026-12-27 23:00:00","Washington Wizards @ Cleveland Cavaliers","Cleveland Cavaliers","home",0.7351,0.7674,1.252,-0.0797,"DraftKings","2026-12-27 22:32:44",NA,NA
-"NBA","401910197","2026-12-27 23:00:00","Charlotte Hornets @ Miami Heat","Miami Heat","home",0.6883,0.7718,1.245,-0.143,"DraftKings","2026-12-27 22:32:44",NA,NA
-"NBA","401910198","2026-12-27 23:00:00","Brooklyn Nets @ New York Knicks","New York Knicks","home",0.7429,0.778,1.235,-0.0824,"DraftKings","2026-12-27 22:32:44",NA,NA
-"NBA","401910199","2026-12-27 23:00:00","Milwaukee Bucks @ Orlando Magic","Orlando Magic","home",0.7218,0.7404,1.298,-0.0634,"DraftKings","2026-12-27 22:32:44",NA,NA
-"NBA","401910200","2026-12-27 23:00:00","Utah Jazz @ Sacramento Kings","Utah Jazz","away",0.5216,0.5807,1.654,-0.1375,"DraftKings","2026-12-27 22:32:44",NA,NA
-"NHL","401893006","2026-12-27 23:00:00","Edmonton Oilers @ Columbus Blue Jackets","Edmonton Oilers","away",0.5338,0.6164,1.556,-0.1696,"DraftKings","2026-12-27 22:32:44",NA,NA
+"NBA","401910196","2026-12-27 23:00:00","Washington Wizards @ Cleveland Cavaliers","Cleveland Cavaliers","home",0.7351,0.7674,1.252,-0.0797,"DraftKings","2026-12-27 22:32:44","W",0.252
+"NBA","401910197","2026-12-27 23:00:00","Charlotte Hornets @ Miami Heat","Miami Heat","home",0.6883,0.7718,1.245,-0.143,"DraftKings","2026-12-27 22:32:44","L",-1
+"NBA","401910198","2026-12-27 23:00:00","Brooklyn Nets @ New York Knicks","New York Knicks","home",0.7429,0.778,1.235,-0.0824,"DraftKings","2026-12-27 22:32:44","W",0.235
+"NBA","401910199","2026-12-27 23:00:00","Milwaukee Bucks @ Orlando Magic","Orlando Magic","home",0.7218,0.7404,1.298,-0.0634,"DraftKings","2026-12-27 22:32:44","W",0.298
+"NBA","401910200","2026-12-27 23:00:00","Utah Jazz @ Sacramento Kings","Utah Jazz","away",0.5216,0.5807,1.654,-0.1375,"DraftKings","2026-12-27 22:32:44","W",0.654
+"NHL","401893006","2026-12-27 23:00:00","Edmonton Oilers @ Columbus Blue Jackets","Edmonton Oilers","away",0.5338,0.6164,1.556,-0.1696,"DraftKings","2026-12-27 22:32:44","W",0.556
 "NBA","401910201","2026-12-28 00:00:00","Portland Trail Blazers @ Detroit Pistons","Detroit Pistons","home",0.5996,0.5316,1.806,0.0832,"DraftKings","2026-12-27 23:32:50",NA,NA
 "NBA","401910202","2026-12-28 00:00:00","Atlanta Hawks @ San Antonio Spurs","San Antonio Spurs","home",0.7366,0.6305,1.524,0.1222,"DraftKings","2026-12-27 23:32:50",NA,NA
 "NHL","401893008","2026-12-28 00:00:00","Dallas Stars @ Montréal Canadiens","Dallas Stars","away",0.5344,0.5174,1.847,-0.0128,"DraftKings","2026-12-27 23:32:50",NA,NA
