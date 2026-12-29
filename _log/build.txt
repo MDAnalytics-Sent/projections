@@ -1,18 +1,18 @@
-2026-12-28 18:31:19 building the page from /home/runner/work/projections/projections/Projections.R
+2026-12-28 19:01:20 building the page from /home/runner/work/projections/projections/Projections.R
 
 Projections is running.
 Warming the cache in the background.
 To publish the web page, run:  source("publish_site.R")   (Shiny version: source("deploy_projections.R"))
 
 NFL qb     | 14 side(s) on the 33 game(s) still to play are without the man who opened their season: 6 from the live ESPN feed, 0 from the weekly report, 8 from the named starter
-NFL avail  | live ESPN feed: 800 row(s), 164 listed out, 32 team(s) keyed | weekly report: 45124 row(s)
+NFL avail  | live ESPN feed: 800 row(s), 166 listed out, 32 team(s) keyed | weekly report: 45124 row(s)
 NFL qb     | a side without the man who opened its season measured +3.98 points of margin (se 0.45) on 904 of 2895 prior game(s) -- used
 CFB td     | recalibrated on 2852 graded prop(s) settled before this slate: slope 1.36, shift +0.06 -- a raw 25% becomes 19%, a raw 60% becomes 65%
 NHL rating | fitted on 75% shots, 25% goals; shots joined for 9108 of 16572 team-game(s) (55%), the rest fall back to the goal margin
 NHL goalie | 18214 appearance(s), 9108 start(s), 173 goalie(s), 4 season(s) 2023-2026
 NHL goalie | starter edge on 4523 of 14856 game(s) (30%); sd 0.186, range -0.74 to +0.71 goals
 NHL        | 619 final game(s) this season, 619 with box scores, 0 missing
-NHL        | latest final: 2026-12-28 (game 2026020619) | today 2026-12-28 has 7 game(s), 1 final | feed 18 hit / 4 fetched
+NHL        | latest final: 2026-12-28 (game 2026020619) | today 2026-12-28 has 7 game(s), 1 final | feed 13 hit / 9 fetched
 NHL goalie | 1240 appearance(s) across 310 game(s); 620 identifiable starter(s), 88 distinct goalie(s)
 NHL goalie | fields present -- toi 100%, shots 100%, saves 100%, goals against 100%
 NHL goalie | starters league save pct 0.8957 over 16492 shots
@@ -26,17 +26,17 @@ NBA star   | window vs season: 7 of 30 team(s) name a different leading man, and
 NBA ingest | 1 of 1 finished game(s) read from the summary feed (10 name(s)); history ends 2026-12-27
 NBA star   | a side missing its leading man measured -3.32 points of margin (se 0.39) on 12000 prior-season game(s) -- used
 NBA roster | 8 of 8 team(s) returned a roster (140 name(s))
-NBA line-up| 0 of 4 game(s) within 8h of tip-off returned a five (0 name(s))
-2026-12-28 18:32:27   today  46.1s
+NBA line-up| 1 of 4 game(s) within 8h of tip-off returned a five (10 name(s))
+2026-12-28 19:02:31   today  35.1s
 CFB qb     | passer found for 220 team(s), 60 flagged in all; of the 38 side(s) on THIS board, 38 could be checked and 4 are flagged; injury feed returned 3 row(s) with 1 listed out
 CFB bowl   | feed status words: active=2, out=1
 CFB bowl   | feed kind words: none
 CFB bowl   | 0 of 38 side(s) on this board are keyed to the feed; 0 row(s) for them, 0 marked out
 NHL avail  | goalscorer list gated on the injury feed (103 row(s), 66 team(s) keyed); the GAME projection for these 7 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NBA roster | 8 of 8 team(s) returned a roster (140 name(s))
-NBA line-up| 0 of 4 game(s) within 8h of tip-off returned a five (0 name(s))
-2026-12-28 18:32:56   nfl    18.3s  3 built, 17 to pick from
-2026-12-28 18:33:06   cfb    10.5s  2 built, 18 to pick from
+NBA line-up| 1 of 4 game(s) within 8h of tip-off returned a five (10 name(s))
+2026-12-28 19:02:58   nfl    18.0s  3 built, 17 to pick from
+2026-12-28 19:03:09   cfb    10.3s  2 built, 18 to pick from
 
 ── Slate 2026-12-28 ──
 Slate      | 0 games · none graded yet
@@ -61,24 +61,31 @@ Cache      | 647 files (5.9 MB) · 66 served from disk, 1 fetched
 ── Slate 2026-12-31 ──
 Slate      | 0 games · none graded yet
 Cache      | 647 files (5.9 MB) · 66 served from disk, 1 fetched
-2026-12-28 18:33:31   mlb    19.2s  5 built, 1 to pick from
+2026-12-28 19:03:34   mlb    19.4s  5 built, 1 to pick from
 NHL avail  | goalscorer list gated on the injury feed (NO row(s), no team(s) keyed); the GAME projection for these 7 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (103 row(s), 66 team(s) keyed); the GAME projection for these 7 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (103 row(s), 66 team(s) keyed); the GAME projection for these 11 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (103 row(s), 66 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (103 row(s), 66 team(s) keyed); the GAME projection for these 8 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-2026-12-28 18:33:34   nhl     3.0s  5 built, 15 to pick from
+2026-12-28 19:03:37   nhl     2.9s  5 built, 15 to pick from
 NBA roster | 8 of 8 team(s) returned a roster (140 name(s))
-NBA line-up| 0 of 4 game(s) within 8h of tip-off returned a five (0 name(s))
+NBA line-up| 1 of 4 game(s) within 8h of tip-off returned a five (10 name(s))
 NBA roster | 18 of 18 team(s) returned a roster (319 name(s))
 NBA roster | 12 of 12 team(s) returned a roster (211 name(s))
 NBA roster | 18 of 18 team(s) returned a roster (316 name(s))
-2026-12-28 18:33:38   nba     4.5s  5 built, 17 to pick from
-CBB target | 21584 of 21610 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 26 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
-CBB scores | latest final: 2026-12-28 (0 day(s) behind today) | 2775 final game(s) this season | today 2026-12-28 has 36 game(s), 14 final | 14 score(s) came from the live scoreboard, not the season file
+2026-12-28 19:03:41   nba     4.5s  5 built, 17 to pick from
+CBB target | 21584 of 21611 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 27 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
+CBB scores | latest final: 2026-12-28 (0 day(s) behind today) | 2776 final game(s) this season | today 2026-12-28 has 36 game(s), 15 final | 15 score(s) came from the live scoreboard, not the season file
 CBB avail  | 36 game(s) on this date, 11 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 78 game(s) on this date, 56 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 50 game(s) on this date, 42 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 47 game(s) on this date, 41 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
-2026-12-28 18:33:42   cbb     0.8s  5 built, 14 to pick from
-2026-12-28 18:33:42 built 22417 KB in 142s
+2026-12-28 19:03:44   cbb     0.5s  5 built, 14 to pick from
+2026-12-28 19:03:44 built 22407 KB in 144s
+Warning messages:
+1: In readRDS(con) :
+  cannot open URL 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.rds': HTTP status was '503 Service Unavailable'
+2: Failed to readRDS from
+<https://github.com/nflverse/nfldata/raw/master/data/games.rds> 
+3: Unknown or uninitialised column: `roof`. 
+4: Unknown or uninitialised column: `roof`. 
