@@ -1779,9 +1779,9 @@
 "NHL","401893018","2026-12-29 02:30:00","Los Angeles Kings @ Vancouver Canucks","Los Angeles Kings","away",0.5665,0.675,1.42,-0.1955,"DraftKings","2026-12-29 02:23:12","W",0.42
 "NBA","401910210","2026-12-29 03:30:00","Minnesota Timberwolves @ Denver Nuggets","Minnesota Timberwolves","away",0.5112,0.3139,3.06,0.5644,"DraftKings","2026-12-29 03:23:08","W",2.06
 "NCAAF","401874424","2026-12-29 19:00:00","East Carolina @ South Carolina","South Carolina","home",0.5193,0.8271,1.16,-0.3976,"DraftKings","2026-12-29 18:58:45","W",0.16
-"NCAAF","401874425","2026-12-29 22:30:00","Oklahoma State @ Clemson","Oklahoma State","away",0.729,0.3364,2.85,1.0777,"DraftKings","2026-12-29 22:28:41",NA,NA
+"NCAAF","401874425","2026-12-29 22:30:00","Oklahoma State @ Clemson","Oklahoma State","away",0.729,0.3364,2.85,1.0777,"DraftKings","2026-12-29 22:28:41","W",1.85
 "NBA","401910211","2026-12-30 00:00:00","Chicago Bulls @ Atlanta Hawks","Atlanta Hawks","home",0.6549,0.6568,1.463,-0.0418,"DraftKings","2026-12-29 23:33:02",NA,NA
-"NBA","401910212","2026-12-30 00:00:00","Orlando Magic @ Charlotte Hornets","Orlando Magic","away",0.5314,0.4824,1.99,0.0576,"DraftKings","2026-12-29 23:33:02",NA,NA
+"NBA","401910212","2026-12-30 00:00:00","Orlando Magic @ Charlotte Hornets","Orlando Magic","away",0.5314,0.4824,1.99,0.0576,"DraftKings","2026-12-29 23:33:02","L",-1
 "NBA","401910213","2026-12-30 00:00:00","LA Clippers @ Indiana Pacers","Indiana Pacers","home",0.7261,0.7574,1.268,-0.0792,"DraftKings","2026-12-29 23:33:02",NA,NA
 "NHL","401893019","2026-12-30 00:00:00","Columbus Blue Jackets @ Montréal Canadiens","Montréal Canadiens","home",0.5654,0.5514,1.741,-0.0157,"DraftKings","2026-12-29 23:33:02",NA,NA
 "NHL","401893020","2026-12-30 00:00:00","Dallas Stars @ Ottawa Senators","Ottawa Senators","home",0.5244,0.583,1.645,-0.1373,"DraftKings","2026-12-29 23:33:02",NA,NA
@@ -1796,8 +1796,8 @@
 "NCAAF","401874426","2026-12-30 02:00:00","Houston @ Oregon","Oregon","home",0.804,0.675,1.42,0.1419,"DraftKings","2026-12-30 01:32:57",NA,NA
 "NHL","401893026","2026-12-30 02:00:00","St. Louis Blues @ Colorado Avalanche","Colorado Avalanche","home",0.6436,0.6575,1.459,-0.0612,"DraftKings","2026-12-30 01:32:57",NA,NA
 "NHL","401893027","2026-12-30 02:00:00","New Jersey Devils @ Utah Mammoth","New Jersey Devils","away",0.5192,0.4826,1.98,0.0283,"DraftKings","2026-12-30 01:32:57",NA,NA
-"NBA","401910217","2026-12-30 03:00:00","Brooklyn Nets @ Portland Trail Blazers","Portland Trail Blazers","home",0.7347,0.7518,1.278,-0.0613,"DraftKings","2026-12-30 02:02:44",NA,NA
-"NBA","401910218","2026-12-30 03:00:00","Philadelphia 76ers @ Sacramento Kings","Philadelphia 76ers","away",0.6925,0.7511,1.279,-0.1141,"DraftKings","2026-12-30 02:02:44",NA,NA
-"NBA","401910219","2026-12-30 03:30:00","Houston Rockets @ Los Angeles Lakers","Houston Rockets","away",0.564,0.5514,1.741,-0.0183,"DraftKings","2026-12-30 02:02:44",NA,NA
-"NHL","401893028","2026-12-30 02:40:00","Philadelphia Flyers @ Seattle Kraken","Seattle Kraken","home",0.5065,0.4486,2.14,0.0838,"DraftKings","2026-12-30 02:02:44",NA,NA
-"NHL","401893029","2026-12-30 03:00:00","Toronto Maple Leafs @ Anaheim Ducks","Anaheim Ducks","home",0.5876,0.4957,1.926,0.1317,"DraftKings","2026-12-30 02:02:44",NA,NA
+"NBA","401910217","2026-12-30 03:00:00","Brooklyn Nets @ Portland Trail Blazers","Portland Trail Blazers","home",0.7347,0.7573,1.269,-0.0678,"DraftKings","2026-12-30 02:32:41",NA,NA
+"NBA","401910218","2026-12-30 03:00:00","Philadelphia 76ers @ Sacramento Kings","Philadelphia 76ers","away",0.6925,0.7511,1.279,-0.1141,"DraftKings","2026-12-30 02:32:41",NA,NA
+"NBA","401910219","2026-12-30 03:30:00","Houston Rockets @ Los Angeles Lakers","Houston Rockets","away",0.564,0.5427,1.769,-0.0022,"DraftKings","2026-12-30 02:32:41",NA,NA
+"NHL","401893028","2026-12-30 02:40:00","Philadelphia Flyers @ Seattle Kraken","Seattle Kraken","home",0.5065,0.4486,2.14,0.0838,"DraftKings","2026-12-30 02:32:41",NA,NA
+"NHL","401893029","2026-12-30 03:00:00","Toronto Maple Leafs @ Anaheim Ducks","Anaheim Ducks","home",0.5876,0.4957,1.926,0.1317,"DraftKings","2026-12-30 02:32:41",NA,NA
