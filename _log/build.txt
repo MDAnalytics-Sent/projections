@@ -1,4 +1,4 @@
-2027-01-01 16:01:08 building the page from /home/runner/work/projections/projections/Projections.R
+2027-01-01 16:31:09 building the page from /home/runner/work/projections/projections/Projections.R
 
 Projections is running.
 Warming the cache in the background.
@@ -8,14 +8,14 @@ NFL qb     | 17 side(s) on the 31 game(s) still to play are without the man who 
 NFL avail  | live ESPN feed: 800 row(s), 131 listed out, 32 team(s) keyed | weekly report: 45495 row(s)
 NFL qb     | a side without the man who opened its season measured +3.98 points of margin (se 0.45) on 904 of 2895 prior game(s) -- used
 CFB td     | recalibrated on 2852 graded prop(s) settled before this slate: slope 1.36, shift +0.06 -- a raw 25% becomes 19%, a raw 60% becomes 65%
-NHL rating | fitted on 75% shots, 25% goals; shots joined for 9170 of 16632 team-game(s) (55%), the rest fall back to the goal margin
+NHL rating | fitted on 75% shots, 25% goals; shots joined for 9170 of 16634 team-game(s) (55%), the rest fall back to the goal margin
 NHL goalie | 18338 appearance(s), 9170 start(s), 174 goalie(s), 4 season(s) 2023-2026
 NHL goalie | starter edge on 4554 of 14856 game(s) (31%); sd 0.186, range -0.74 to +0.71 goals
-NHL        | 649 final game(s) this season, 649 with box scores, 0 missing
-NHL        | latest final: 2026-12-31 (game 2026020649) | today 2027-01-01 has 5 game(s), 0 final | feed 14 hit / 9 fetched
-NHL goalie | 1268 appearance(s) across 317 game(s); 634 identifiable starter(s), 89 distinct goalie(s)
+NHL        | 650 final game(s) this season, 650 with box scores, 0 missing
+NHL        | latest final: 2027-01-01 (game 2026020650) | today 2027-01-01 has 5 game(s), 1 final | feed 14 hit / 9 fetched
+NHL goalie | 1272 appearance(s) across 318 game(s); 636 identifiable starter(s), 89 distinct goalie(s)
 NHL goalie | fields present -- toi 100%, shots 100%, saves 100%, goals against 100%
-NHL goalie | starters league save pct 0.8948 over 16857 shots
+NHL goalie | starters league save pct 0.8948 over 16921 shots
 NHL shape  | home ice is worth +0.224 goals and is added to every game; everything the ratings and rest contribute has sd 0.453, so the constant is 0.49x the whole spread of team quality -- the model picks the home side in 72.4% of these 7667 game(s)
 NHL skill  | on 7667 prior-season game(s) the model picked the winner 57.7% of the time; picking the home side blind would have gone 54.6% -- the model is +3.1 point(s) of edge over home ice alone
 NHL goalie | measured +0.35 goals of margin per goal of starter edge (se 0.23) on 7667 prior-season game(s) -- NOT used: needs the right sign and two standard errors
@@ -26,17 +26,17 @@ NBA star   | window vs season: 6 of 30 team(s) name a different leading man, and
 NBA ingest | 1 of 1 finished game(s) read from the summary feed (10 name(s)); history ends 2026-12-31
 NBA star   | a side missing its leading man measured -3.32 points of margin (se 0.39) on 12000 prior-season game(s) -- used
 NBA roster | 12 of 12 team(s) returned a roster (212 name(s))
-NBA line-up| 0 of 6 game(s) within 8h of tip-off returned a five (0 name(s))
-2027-01-01 16:01:57   today  24.8s
+NBA line-up| 1 of 6 game(s) within 8h of tip-off returned a five (10 name(s))
+2027-01-01 16:31:53   today  23.2s
 CFB qb     | passer found for 220 team(s), 60 flagged in all; of the 38 side(s) on THIS board, 38 could be checked and 4 are flagged; injury feed returned 3 row(s) with 1 listed out
 CFB bowl   | feed status words: active=2, out=1
 CFB bowl   | feed kind words: none
 CFB bowl   | 0 of 38 side(s) on this board are keyed to the feed; 0 row(s) for them, 0 marked out
 NHL avail  | goalscorer list gated on the injury feed (93 row(s), 66 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NBA roster | 12 of 12 team(s) returned a roster (212 name(s))
-NBA line-up| 0 of 6 game(s) within 8h of tip-off returned a five (0 name(s))
-2027-01-01 16:02:16   nfl    12.3s  3 built, 18 to pick from
-2027-01-01 16:02:24   cfb     7.8s  2 built, 18 to pick from
+NBA line-up| 1 of 6 game(s) within 8h of tip-off returned a five (10 name(s))
+2027-01-01 16:32:12   nfl    11.7s  3 built, 18 to pick from
+2027-01-01 16:32:36   cfb     7.4s  2 built, 18 to pick from
 
 ── Slate 2027-01-01 ──
 Slate      | 0 games · none graded yet
@@ -61,19 +61,19 @@ Cache      | 651 files (5.9 MB) · 70 served from disk, 1 fetched
 ── Slate 2027-01-04 ──
 Slate      | 0 games · none graded yet
 Cache      | 651 files (5.9 MB) · 70 served from disk, 1 fetched
-2027-01-01 16:02:40   mlb    12.8s  5 built, 1 to pick from
+2027-01-01 16:32:53   mlb    13.1s  5 built, 1 to pick from
 NHL avail  | goalscorer list gated on the injury feed (NO row(s), no team(s) keyed); the GAME projection for these 8 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (93 row(s), 66 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (93 row(s), 66 team(s) keyed); the GAME projection for these 14 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (93 row(s), 66 team(s) keyed); the GAME projection for these 5 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
 NHL avail  | goalscorer list gated on the injury feed (93 row(s), 66 team(s) keyed); the GAME projection for these 7 game(s) uses no availability input at all -- skaters unmeasured, goalie term measured and refused by its guard
-2027-01-01 16:02:42   nhl     2.0s  5 built, 15 to pick from
+2027-01-01 16:32:56   nhl     2.2s  5 built, 15 to pick from
 NBA roster | 12 of 12 team(s) returned a roster (212 name(s))
-NBA line-up| 0 of 6 game(s) within 8h of tip-off returned a five (0 name(s))
+NBA line-up| 1 of 6 game(s) within 8h of tip-off returned a five (10 name(s))
 NBA roster | 20 of 20 team(s) returned a roster (350 name(s))
 NBA roster | 16 of 16 team(s) returned a roster (284 name(s))
 NBA roster | 12 of 12 team(s) returned a roster (211 name(s))
-2027-01-01 16:02:46   nba     3.2s  5 built, 17 to pick from
+2027-01-01 16:32:59   nba     3.1s  5 built, 17 to pick from
 CBB target | 21794 of 21813 completed game(s) have a box score, so the rating runs on margin with three-point and free-throw luck regressed, per 100 possessions; the other 19 keep the margin as played | 3P repeats at r=.281 and the attempt rate at r=.886, which is why only the make rate is touched
 CBB scores | latest final: 2027-01-01 (0 day(s) behind today) | 2978 final game(s) this season | today 2027-01-01 has 13 game(s), 7 final | 7 score(s) came from the live scoreboard, not the season file
 CBB avail  | 13 game(s) on this date, 12 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
@@ -82,5 +82,5 @@ CBB avail  | 13 game(s) on this date, 12 of them with both sides rateable and sh
 CBB avail  | 144 game(s) on this date, 137 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 25 game(s) on this date, 25 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
 CBB avail  | 18 game(s) on this date, 18 of them with both sides rateable and shown; the projection uses NO availability input -- ESPN carries no college injuries or pre-game lineups, and what a missing starter is worth here has not been measured
-2027-01-01 16:02:48   cbb     0.4s  5 built, 14 to pick from
-2027-01-01 16:02:48 built 22704 KB in 99s
+2027-01-01 16:33:01   cbb     0.4s  5 built, 14 to pick from
+2027-01-01 16:33:01 built 22698 KB in 112s
