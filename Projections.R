@@ -9022,94 +9022,91 @@ NBA_FB_MODEL <- "nba-fb-k170-v3"
 # swing decisions against the persistence of balls in play is the measurement to make
 # next, and it is the only one left with a real prior behind it.
 #
-# RUNS: measured properly, and they are not what they are said to be.
+# RUNS. This block replaces an earlier one that was wrong, and the corrections matter
+# more than the findings did. Everything below is possession-level, validated against
+# each game's own final score. 13,640 NBA games (2.70M possessions) and 31,888 college
+# games (4.41M), 2016-2026 and 2022-2027.
 #
-# Asked to quantify runs in basketball and find what is protectable about them. 11 NBA
-# seasons (14,136 games, 1.67M scoring plays) and 6 college seasons (33,423 games, 2.65M).
-# A run is N unanswered points, the opponent scoring nothing in between.
+# WHAT THE FIRST PASS GOT WRONG, because every one of these is a trap worth keeping:
+#   1. The null was not a null. It shuffled scoring plays as if they were exchangeable.
+#      Basketball alternates possession, so a second score by one side REQUIRES the other
+#      to fail in between; that null invents clustering reality cannot have. It "showed"
+#      runs were 24% RARER than chance. With a null that keeps the possession sequence and
+#      permutes only the outcomes within each side's own possessions, the sign reverses.
+#   2. Points came from running-score deltas, so the second free throw of a trip counted
+#      as the team scoring again -- 26,765 such rows a season, 17% of all scoring rows.
+#      Every count of consecutive scores was inflated by it.
+#   3. The NBA feed inserts out-of-order correction rows: 0.5% of rows, but touching 87%
+#      of games. Anything that reads POINTS from row ORDER is unsafe. Points now come from
+#      score_value on scoring_play rows, attributed by team_id -- all per-row facts.
+#   4. The college feed carries score_value on MISSED shots too; it is the value of the
+#      attempt. Unfiltered it gives 2.25 points a possession, which is impossible.
+#   5. The walk-forward keyed each team's running prior on TEAM alone, never resetting by
+#      season, blending a decade of franchise history into every game. That cut the
+#      correlation with margin from 0.393 to 0.212 and made the baseline read 75.8% in a
+#      league where the home side wins 56.5% of the time. It should have been obviously
+#      too good and I shipped it.
+# The rebuilt data now reproduces the outside world: NBA 110.8 points a team, home margin
+# +2.26, home win rate 56.5%, scoring rising 204.7 to 229.7 a game across the decade.
 #
-# HOW BIG. Per NBA game: 7.28 runs of 6-9, 1.56 of 10-14, 0.33 of 15-19, 0.21 of 20+.
-# So 9.4 runs of 6+ a game, mean size 8.5. College: 4.74 / 0.97 / 0.16 / 0.09, 5.96 in all.
-# The 20-3 kind is rare -- about one run of 20+ every five NBA games. Runs are also a
-# smaller share of the game than the talk suggests: 13.9% of scores land inside a 6+ run,
-# carrying 17.9% of all points.
+# HOW BIG RUNS ARE, per game, in unanswered points:
+#                      6-9    10-14   15-19    20+    all 6+   mean
+#   NBA               7.07     1.20    0.12    0.01     8.40    7.7
+#   college           4.69     0.90    0.12    0.02     5.72    7.9
+# The biggest unanswered run in a typical NBA game is 11 points. 13.1% of games contain a
+# 15+ run and only 1.2% contain a 20+. The 20-3 sort of thing people remember is mostly
+# not unanswered. 29.6% of all points fall inside a 6+ run.
 #
-# AND THEY ARE RARER THAN CHANCE. Take each game's own scoring plays -- the same teams,
-# the same counts, the same 2s and 3s -- and redraw only their ORDER, 12 times over:
+# AND THEY ARE MORE COMMON THAN CHANCE -- the opposite of what the first pass said. Same
+# possessions, same owners, same order, outcomes permuted within each side, 10 draws:
+#                      6-9    10-14   15-19    20+    all 6+
+#   NBA              +3.1%   +11.5%  +26.8%  +29.4%    +4.5%
+#   college          +2.4%    +9.1%  +16.9%  +29.0%    +3.8%
+# Small in total, large where it counts: big runs happen about 30% more often than the
+# same game reshuffled. So runs are real.
 #
-#                    6-9    10-14   15-19    20+     all 6+
-#   observed         7.28    1.56    0.33    0.21     9.39
-#   reordered        8.97    2.60    0.56    0.26    12.39
-#                  -18.9%  -39.7%  -40.7%  -16.1%   -24.2%
+# BUT THEY DO NOT SNOWBALL. Chance the same side scores again, k scores into a run,
+# against the same null (NBA): 33.9/32.9, 34.0/32.8, 34.1/32.7, 34.6/32.5, 33.8/32.4,
+# 33.9/32.3 for k = 1..6. The edge over chance is +1.0 to +2.1 points and FLAT in k. A
+# side six scores into a run has no more momentum than one score in; it simply carries the
+# same small edge it carried at the start, and a constant edge compounds -- which is
+# exactly why the excess grows from +3% at 6-9 points to +29% at 20+. In college the raw
+# hazard rises with k (34.6% to 41.4%), but it rises identically in the null, so that is
+# the better side being more likely to be on a long run, not momentum.
 #
-# Runs happen about a quarter LESS often than chance ordering, and the shortfall is worst
-# in the middle sizes where folklore lives. College agrees: -16.5%, -36.8%, -46.6%, -29.4%.
-# Basketball alternates possession, so consecutive scores by one side need the other side
-# to fail in between; the sequence is more evenly mixed than an exchangeable draw, not less.
+# WHAT FEEDS THEM. Between one score and the next, how often the run survived:
+#   the side being run on turned it over   NBA 70.1%   college 69.7%
+#   every gap                              NBA 34.3%   college 35.9%
+# A turnover roughly doubles the chance the run continues. Runs are made of turnovers.
 #
-# AND THEY DO NOT SNOWBALL. Chance the same team scores again, having scored the last k
-# times unanswered -- NBA 44.8, 42.5, 43.6, 43.7, 43.6, 44.7% for k = 1..6; college 46.5,
-# 43.2, 45.7, 45.8, 47.2, 47.5%. Flat. A side six scores into a run is no likelier to keep
-# it going than a side one score in. Runs are memoryless: they end at a constant rate, so
-# "they snowball" and "you stop them fast" are both wrong -- every run is equally likely
-# to die on the next basket, whatever it has done so far.
+# WHETHER A TIMEOUT STOPS ONE: not answered. Two defensible definitions gave opposite
+# signs, so the measurement is dominated by when coaches choose to call them. The earlier
+# block claimed timeouts were worth four to six points of continuation; that is withdrawn.
 #
-# WHAT FEEDS THEM -- and here the folklore is right. Between one score and the next, what
-# the side being run on did, and how often the run survived it (NBA):
+# WHAT IS PROTECTABLE -- the actual question, and the answer survives the rebuild.
+# Split-half, odd games against even, controlling for both sides' scoring and pace:
+#                              NBA raw  NBA ctrl   CBB raw  CBB ctrl
+#   scoring margin               0.819     0.767     0.693     0.688
+#   run points for               0.740     0.305     0.537     0.120
+#   run points against           0.669     0.284     0.581     0.124
+#   net run points               0.765     0.052     0.655     0.098
+# Net run points correlates 0.839 with plain scoring margin in the NBA and 0.929 in
+# college. Control properly and nothing is left. For and against each keep some, but they
+# keep it together -- a side whose scoring comes in clumps concedes in clumps -- so it is
+# a property of the game being played, not an edge, and it cancels in the margin.
 #
-#   they turned it over                70.0%   (236,279)
-#   they missed, no turnover           54.0%   (573,182)
-#   runner got an offensive board      72.4%   (137,734)
-#   they fouled                        84.4%   (208,690, but only 1.30 points -- free throws)
-#   all gaps                           44.5%
+# AND IT PROJECTS NOTHING, now against a believable baseline:
+#   NBA   6+   65.10% -> 65.11%    5 right,  4 wrong
+#   NBA  10+   65.10% -> 65.08%   19 right, 21 wrong
+#   CBB   6+   68.83% -> 68.85%   78 right, 74 wrong
+#   CBB  10+   68.83% -> 68.84%   64 right, 62 wrong
+# Every p above 0.7. This time the test has power: the inputs correlate 0.56 at the 10+
+# threshold rather than the 0.985 of the first pass, where the coefficient flipped sign
+# between two specifications of the same idea and I reported the significance anyway.
 #
-# A turnover is worth sixteen points of continuation probability over a plain miss, and
-# that gap is the same whatever the run has reached so far: +15.8 at 2-5 points, +16.3 at
-# 6-9, +17.3 at 10-14, +18.2 at 15+. Turnovers are what a run is made of. Not shooting.
-#
-# CAN YOU STOP ONE? A timeout by the side being run on, 4 NBA seasons, 57k timeouts:
-#
-#   run at 2-5 pts   39.7% -> 40.4%   (+0.8)
-#   run at 6-9       43.2% -> 39.6%   (-3.6)
-#   run at 10-14     44.9% -> 40.9%   (-4.1)
-#   run at 15+       48.0% -> 41.5%   (-6.5)
-#
-# On a real run the timeout is worth about four to six points of continuation probability,
-# and more the longer the run has gone. Read it with care: coaches choose when to call one,
-# so this is an association and not a clean experiment.
-#
-# WHAT IS PROTECTABLE -- which was the actual question, and the answer is nothing.
-# Split-half by odd and even games, 330 team-seasons:
-#
-#                                            raw r    controlled
-#   run points for                           0.720       0.266
-#   run points against                       0.660       0.305
-#   net run points                           0.649      -0.052
-#
-# Raw, net run points looks like a solid skill at 0.649. It is not: it correlates 0.940
-# with plain scoring margin, because runs ARE scoring margin, served in clumps. Control
-# for both sides scoring and for pace and the net residual is -0.052 -- nothing. The for
-# and against sides each keep about 0.3, but they keep it TOGETHER: a team whose own
-# scoring comes in clumps concedes in clumps too, because clumpiness is a property of the
-# game being played, not an edge either side holds. It cancels in the margin.
-#
-# AND IT PROJECTS NOTHING. Walk-forward, weights fitted only on games already played,
-# home side oriented so the intercept carries home edge:
-#
-#   NBA,  6+ runs   75.76% -> 75.76%   0 picks flipped
-#   NBA, 10+ runs   75.76% -> 75.77%   1 right, 0 wrong
-#   CBB,  6+ runs   71.27% -> 71.24%   81 right, 87 wrong (p = 0.64)
-#   CBB, 10+ runs   71.27% -> 71.37%   209 right, 186 wrong (p = 0.25)
-#
-# The college coefficient is significant both times and changes SIGN between them: +0.239
-# (t = +3.93) at six points, -0.241 (t = -4.70) at ten. Two specifications of one idea
-# disagreeing on direction is the signature of a fit to collinear noise -- the inputs
-# correlate 0.985 -- and it is the same warning the college quarterback work recorded and
-# I missed once already. Four and five now, of significant coefficients that move no pick.
-#
-# Nothing shipped. The honest summary is that a run is a scoreline, not a force: it is
-# made of turnovers, it is rarer than chance, it never builds on itself, and a team's
-# habit of producing or conceding them is already inside the number the board uses.
+# So: runs are real, bigger than chance, built from turnovers, and they never build on
+# themselves -- and none of that is projectable, because what a side does about runs is
+# already inside its scoring margin. Nothing shipped.
 #
 # WHY AVAILABILITY PAYS IN SOME PLACES AND NOT OTHERS -- the last piece, and it settles
 # a question this project kept re-opening.
