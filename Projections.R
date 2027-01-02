@@ -9104,6 +9104,42 @@ NBA_FB_MODEL <- "nba-fb-k170-v3"
 # threshold rather than the 0.985 of the first pass, where the coefficient flipped sign
 # between two specifications of the same idea and I reported the significance anyway.
 #
+# A 20-5 START: is it luck? The persistence work above does not answer this -- it asked
+# whether making runs is a repeatable team trait across a season, not whether tonight's
+# burst says anything about tonight's remaining thirty minutes. And a 20-5 is not even an
+# unanswered run. So, measured directly: take the first 40 possessions of each game (29%
+# of a college game, 20% of an NBA one), find the biggest point swing either side put
+# together inside it, and predict the margin over the REST of the game.
+#
+#   20,550 college games and 12,218 NBA games. Median biggest opening burst 11 points;
+#   17% of games contain a 15+ burst in that stretch.
+#
+#                                            college              NBA
+#   pregame strength gap                  +0.523 (t +68.7)  +0.651 (t +40.9)
+#   lead after the opening stretch        -0.103 (t  -3.6)  -0.357 (t  -7.9)
+#   size of the burst, lead held constant -0.061 (t  -1.9)  +0.088 (t  +1.7)
+#
+# The burst coefficient is marginal in both and points the OPPOSITE WAY in each, which is
+# the same no-effect signature the college quarterback work recorded. Matching on the
+# scoreline says it again: among sides leading by 8-12 after the opening, those who got
+# there in one burst finish the rest at -0.21 against +1.01 for those who built it evenly
+# (college, se 0.42), but the NBA gives +0.68 the other way (se 0.61), and the 12-18 band
+# flips both. Nothing there.
+#
+# What IS there, and is strong and consistent, is mean reversion in the LEAD: every point
+# of opening lead predicts giving back 0.10 of it in college and 0.36 in the NBA, over and
+# above the strength gap. A side 15 up after the opening stretch is, matched against an
+# equal opponent, outscored by about 1.5 points the rest of the way in college and 5.4 in
+# the NBA. They still win comfortably -- they are fifteen up -- but the scoreline overstates
+# what is coming.
+#
+# So the honest answer is neither "luck" nor "momentum". A 20-5 start is not random: it
+# happens about 30% more often than chance, it is built out of turnovers, and it decides
+# games because THE POINTS ARE PERMANENT. What it is not is evidence about the next thirty
+# minutes. The burst does not predict more burst. Holding the score constant it predicts
+# nothing at all, and the lead it produced partly evaporates. Who is better predicts the
+# rest of the game roughly five times more strongly than anything about how the lead came.
+#
 # So: runs are real, bigger than chance, built from turnovers, and they never build on
 # themselves -- and none of that is projectable, because what a side does about runs is
 # already inside its scoring margin. Nothing shipped.
