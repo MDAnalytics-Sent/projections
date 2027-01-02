@@ -1851,33 +1851,33 @@
 "NBA","401910238","2027-01-02 01:00:00","Philadelphia 76ers @ Milwaukee Bucks","Philadelphia 76ers","away",0.7178,0.8086,1.188,-0.1473,"DraftKings","2027-01-02 00:56:34","W",0.188
 "NBA","401910239","2027-01-02 01:30:00","Dallas Mavericks @ Houston Rockets","Houston Rockets","home",0.6514,0.8475,1.133,-0.2618,"DraftKings","2027-01-02 01:26:13","L",-1
 "NBA","401910240","2027-01-02 02:30:00","Boston Celtics @ Utah Jazz","Boston Celtics","away",0.7958,0.7404,1.298,0.0327,"DraftKings","2027-01-02 02:26:23","W",0.298
-"NBA","401910241","2027-01-02 18:00:00","Cleveland Cavaliers @ Charlotte Hornets","Charlotte Hornets","home",0.5187,0.4705,2.04,0.0582,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910242","2027-01-02 22:00:00","New York Knicks @ Denver Nuggets","Denver Nuggets","home",0.6096,0.595,1.613,-0.0165,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910243","2027-01-03 00:00:00","Minnesota Timberwolves @ Indiana Pacers","Minnesota Timberwolves","away",0.6039,0.5635,1.704,0.0292,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910244","2027-01-03 00:00:00","Miami Heat @ New Orleans Pelicans","Miami Heat","away",0.5984,0.6962,1.379,-0.1749,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910245","2027-01-03 00:30:00","Dallas Mavericks @ Atlanta Hawks","Atlanta Hawks","home",0.5709,0.6755,1.422,-0.1883,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910246","2027-01-03 01:00:00","Los Angeles Lakers @ Chicago Bulls","Los Angeles Lakers","away",0.5745,0.7098,1.353,-0.2225,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910247","2027-01-03 01:00:00","Utah Jazz @ Oklahoma City Thunder","Oklahoma City Thunder","home",0.7846,0.8256,1.164,-0.0868,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910248","2027-01-03 01:30:00","Brooklyn Nets @ Golden State Warriors","Golden State Warriors","home",0.6924,0.7247,1.326,-0.082,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910249","2027-01-03 02:00:00","Sacramento Kings @ Phoenix Suns","Phoenix Suns","home",0.8283,0.8358,1.149,-0.048,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NBA","401910250","2027-01-03 03:00:00","Boston Celtics @ Portland Trail Blazers","Boston Celtics","away",0.5633,0.5088,1.885,0.0618,"DraftKings","2027-01-02 16:53:15",NA,NA
 "NCAAF","401874432","2027-01-02 17:00:00","Oklahoma @ Wisconsin","Oklahoma","away",0.5872,0.3908,2.45,0.4385,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NCAAF","401874433","2027-01-02 21:00:00","Memphis @ Louisiana Tech","Louisiana Tech","home",0.5617,0.1827,5.25,1.9491,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NCAAF","401923399","2027-01-02 21:30:00","Ohio @ North Dakota State","North Dakota State","home",0.7434,0.7409,1.294,-0.0379,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NCAAF","401874395","2027-01-03 00:50:00","Iowa State @ LSU","LSU","home",0.924,0.6958,1.377,0.2727,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NFL","401873160","2027-01-02 21:30:00","Commanders @ Jaguars","Jaguars","home",0.7872,0.7222,1.331,0.0478,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NFL","401873158","2027-01-03 01:00:00","Chiefs @ Chargers","Chiefs","away",0.7035,0.759,1.267,-0.1089,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893048","2027-01-02 18:00:00","Montréal Canadiens @ Florida Panthers","Florida Panthers","home",0.5353,0.583,1.645,-0.1193,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893047","2027-01-02 20:30:00","Edmonton Oilers @ Detroit Red Wings","Detroit Red Wings","home",0.5359,0.4365,2.2,0.1791,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893049","2027-01-03 00:00:00","Buffalo Sabres @ Tampa Bay Lightning","Tampa Bay Lightning","home",0.5744,0.5174,1.847,0.0613,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893050","2027-01-03 00:00:00","Ottawa Senators @ Washington Capitals","Washington Capitals","home",0.5942,0.5514,1.741,0.0343,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893051","2027-01-03 00:00:00","Nashville Predators @ Carolina Hurricanes","Carolina Hurricanes","home",0.7354,0.7572,1.267,-0.0684,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893052","2027-01-03 00:00:00","Boston Bruins @ Columbus Blue Jackets","Columbus Blue Jackets","home",0.5744,0.5635,1.704,-0.0211,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893053","2027-01-03 00:00:00","St. Louis Blues @ Minnesota Wild","Minnesota Wild","home",0.5723,0.583,1.645,-0.0585,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893054","2027-01-03 00:00:00","Calgary Flames @ Winnipeg Jets","Winnipeg Jets","home",0.5766,0.6092,1.571,-0.094,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893055","2027-01-03 00:00:00","Toronto Maple Leafs @ San Jose Sharks","Toronto Maple Leafs","away",0.5264,0.5721,1.676,-0.1179,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893056","2027-01-03 01:00:00","Chicago Blackhawks @ Dallas Stars","Dallas Stars","home",0.7041,0.6958,1.377,-0.0302,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893057","2027-01-03 02:00:00","New Jersey Devils @ Los Angeles Kings","Los Angeles Kings","home",0.5071,0.5,1.909,-0.0319,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893058","2027-01-03 03:00:00","Vancouver Canucks @ Utah Mammoth","Utah Mammoth","home",0.6775,0.7409,1.294,-0.1232,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893059","2027-01-03 03:00:00","Colorado Avalanche @ Vegas Golden Knights","Colorado Avalanche","away",0.5104,0.5514,1.741,-0.1115,"DraftKings","2027-01-02 16:53:15",NA,NA
-"NHL","401893060","2027-01-03 03:00:00","New York Islanders @ Seattle Kraken","New York Islanders","away",0.5021,0.5427,1.769,-0.1117,"DraftKings","2027-01-02 16:53:15",NA,NA
+"NBA","401910241","2027-01-02 18:00:00","Cleveland Cavaliers @ Charlotte Hornets","Charlotte Hornets","home",0.5187,0.4705,2.04,0.0582,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910242","2027-01-02 22:00:00","New York Knicks @ Denver Nuggets","Denver Nuggets","home",0.6096,0.595,1.613,-0.0165,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910243","2027-01-03 00:00:00","Minnesota Timberwolves @ Indiana Pacers","Minnesota Timberwolves","away",0.6039,0.5635,1.704,0.0292,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910244","2027-01-03 00:00:00","Miami Heat @ New Orleans Pelicans","Miami Heat","away",0.5984,0.6851,1.402,-0.1613,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910245","2027-01-03 00:30:00","Dallas Mavericks @ Atlanta Hawks","Atlanta Hawks","home",0.5709,0.6755,1.422,-0.1883,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910246","2027-01-03 01:00:00","Los Angeles Lakers @ Chicago Bulls","Los Angeles Lakers","away",0.5745,0.7098,1.353,-0.2225,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910247","2027-01-03 01:00:00","Utah Jazz @ Oklahoma City Thunder","Oklahoma City Thunder","home",0.7846,0.8256,1.164,-0.0868,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910248","2027-01-03 01:30:00","Brooklyn Nets @ Golden State Warriors","Golden State Warriors","home",0.6924,0.7247,1.326,-0.082,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910249","2027-01-03 02:00:00","Sacramento Kings @ Phoenix Suns","Phoenix Suns","home",0.8283,0.8358,1.149,-0.048,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NBA","401910250","2027-01-03 03:00:00","Boston Celtics @ Portland Trail Blazers","Boston Celtics","away",0.5633,0.5088,1.885,0.0618,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NCAAF","401874433","2027-01-02 21:00:00","Memphis @ Louisiana Tech","Louisiana Tech","home",0.5617,0.1777,5.4,2.0333,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NCAAF","401923399","2027-01-02 21:30:00","Ohio @ North Dakota State","North Dakota State","home",0.7434,0.7409,1.294,-0.0379,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NCAAF","401874395","2027-01-03 00:50:00","Iowa State @ LSU","LSU","home",0.924,0.6958,1.377,0.2727,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NFL","401873160","2027-01-02 21:30:00","Commanders @ Jaguars","Jaguars","home",0.7872,0.7222,1.331,0.0478,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NFL","401873158","2027-01-03 01:00:00","Chiefs @ Chargers","Chiefs","away",0.7035,0.7621,1.261,-0.1128,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893048","2027-01-02 18:00:00","Montréal Canadiens @ Florida Panthers","Florida Panthers","home",0.5353,0.583,1.645,-0.1193,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893047","2027-01-02 20:30:00","Edmonton Oilers @ Detroit Red Wings","Detroit Red Wings","home",0.5359,0.4365,2.2,0.1791,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893049","2027-01-03 00:00:00","Buffalo Sabres @ Tampa Bay Lightning","Tampa Bay Lightning","home",0.5744,0.5174,1.847,0.0613,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893050","2027-01-03 00:00:00","Ottawa Senators @ Washington Capitals","Washington Capitals","home",0.5942,0.5514,1.741,0.0343,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893051","2027-01-03 00:00:00","Nashville Predators @ Carolina Hurricanes","Carolina Hurricanes","home",0.7354,0.7572,1.267,-0.0684,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893052","2027-01-03 00:00:00","Boston Bruins @ Columbus Blue Jackets","Columbus Blue Jackets","home",0.5744,0.5635,1.704,-0.0211,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893053","2027-01-03 00:00:00","St. Louis Blues @ Minnesota Wild","Minnesota Wild","home",0.5723,0.583,1.645,-0.0585,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893054","2027-01-03 00:00:00","Calgary Flames @ Winnipeg Jets","Winnipeg Jets","home",0.5766,0.6092,1.571,-0.094,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893055","2027-01-03 00:00:00","Toronto Maple Leafs @ San Jose Sharks","Toronto Maple Leafs","away",0.5264,0.5721,1.676,-0.1179,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893056","2027-01-03 01:00:00","Chicago Blackhawks @ Dallas Stars","Dallas Stars","home",0.7041,0.6958,1.377,-0.0302,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893057","2027-01-03 02:00:00","New Jersey Devils @ Los Angeles Kings","Los Angeles Kings","home",0.5071,0.5,1.909,-0.0319,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893058","2027-01-03 03:00:00","Vancouver Canucks @ Utah Mammoth","Utah Mammoth","home",0.6775,0.7409,1.294,-0.1232,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893059","2027-01-03 03:00:00","Colorado Avalanche @ Vegas Golden Knights","Colorado Avalanche","away",0.5104,0.5514,1.741,-0.1115,"DraftKings","2027-01-02 17:25:56",NA,NA
+"NHL","401893060","2027-01-03 03:00:00","New York Islanders @ Seattle Kraken","New York Islanders","away",0.5021,0.5427,1.769,-0.1117,"DraftKings","2027-01-02 17:25:56",NA,NA
